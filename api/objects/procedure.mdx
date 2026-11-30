@@ -33,9 +33,37 @@ it as `procedure`. Hotel photos and package counts belong to the
   "description": {
     "cs-CZ": "Koupel v minerální vodě s oxidem uhličitým při 28–34 °C. Tradičně se používá k úpravě krevního tlaku a k odlehčení srdce.",
     "de": "Bad in kohlensäurehaltigem Mineralwasser bei 28–34 °C. Wird traditionell angewendet, um den Blutdruck zu regulieren und das Herz zu entlasten."
-  }
+  },
+  "indications": ["diabetes", "cardiovascular", "nervous_system", "oncology_aftercare", "digestion_metabolism", "gynecology", "prevention"],
+  "primaryIndications": ["diabetes", "cardiovascular", "nervous_system", "oncology_aftercare", "digestion_metabolism"]
 }
 ```
+
+## Catalogue and indications
+
+<Note>
+The procedure catalogue endpoints and the `indications` and
+`primaryIndications` fields are draft.
+</Note>
+
+Use the [catalogue list](/api/v2/reference/procedures/list-procedures) to get
+every procedure, including ones no hotel currently offers. Each catalogue item
+adds `id` and `images`. Use the item’s `id` with the
+[detail endpoint](/api/v2/reference/procedures/get-a-procedure) and its `code`
+to match hotel and package assignments. Catalogue `images` are reserved for
+default photos and currently return `[]`.
+
+`indications` lists the catalogue links for a procedure using the same codes
+as [hotel indications](/api/objects/hotel#structured-profile). The field is also
+returned inside the `procedure` object expanded on hotel and package
+assignments. An empty array means the catalogue has no recorded links for the
+procedure.
+
+`primaryIndications` is the subset of `indications` for which the catalogue
+features this procedure. On an indication page, highlight procedures whose
+`primaryIndications` contains that page’s indication code. The flag applies
+to a specific procedure and indication. Expanded hotel and package procedures
+include the same field.
 
 ## Natural sources
 

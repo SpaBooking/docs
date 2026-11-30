@@ -31,7 +31,9 @@ Visit types (`/visit-types`) are the stay packages hotels sell. Read
 
 ## IDs
 
-Resources are identified by `id`, a 24-character hex string.
+Hotels, room types, and visit types use a 24-character hex string as `id`.
+The draft [procedure catalogue](/api/objects/procedure#catalogue-and-indications)
+uses stable string IDs such as `kohlensaeurebad`.
 
 ## Dates
 
@@ -75,8 +77,8 @@ Set the `Accept-Language` header (BCP 47 tags) to choose which locale keys local
 
 Hotel, room type, and visit type list responses are `{ data, pagination }`;
 pass the previous response's `nextCursor` back as `cursor` to fetch the next
-page. The amenity dictionary returns `{ data }` in one response without
-pagination.
+page. The amenity dictionary and draft procedure catalogue return `{ data }`
+in one response.
 
 ## Search
 
