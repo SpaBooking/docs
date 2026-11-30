@@ -15,6 +15,8 @@ tags:
   - name: Amenity categories
   - name: Procedures
     description: The shared treatment procedure catalogue.
+  - name: Promotions
+    description: Current and future discounts on stay packages.
 paths:
   /amenity-categories:
     get:
@@ -117,6 +119,85 @@ paths:
               $ref: "#/components/headers/ETag"
             X-SpaPortal-Amenities-Version:
               $ref: "#/components/headers/AmenitiesVersion"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+  /promotions:
+    get:
+      tags:
+        - Promotions
+      summary: List promotions
+      operationId: listPromotions
+      description: |
+        **Draft** · List current and future [promotions](/api/objects/promotion#promotion-list-entries)
+        on available visit types for the channel of your [public key](/api/authentication#channels-and-scope).
+        The API uses the UTC calendar day to determine whether a promotion has ended.
+
+        Filter by hotel, visit type, or both. Each promotion includes its full
+        hotel and room type scope. The list is ordered by start date, then
+        discount percentage descending, then promotion ID and visit type ID.
+        The response contains the full list without pagination.
+
+        The example uses `GET /promotions?hotelId=6720c0a1b2c3d4e5f6a7c101&visitTypeId=6720c0a1b2c3d4e5f6a7b801`
+        with `Accept-Language: cs-CZ,de` and a public key whose channel can see the promotion.
+      parameters:
+        - name: hotelId
+          in: query
+          schema:
+            type: string
+            pattern: ^[0-9a-fA-F]{24}$
+          description: Match promotions that apply to this hotel.
+        - name: visitTypeId
+          in: query
+          schema:
+            type: string
+            pattern: ^[0-9a-fA-F]{24}$
+          description: Match promotions for this visit type.
+        - $ref: "#/components/parameters/AcceptLanguage"
+        - $ref: "#/components/parameters/RequestId"
+      responses:
+        "200":
+          description: All matching promotions. The data array is empty when there are no matches.
+          headers:
+            Content-Language:
+              $ref: "#/components/headers/ContentLanguage"
+            X-Request-Id:
+              $ref: "#/components/headers/RequestId"
+            Cache-Control:
+              schema:
+                type: string
+                example: private, no-store
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/ListedPromotion"
+              example:
+                data:
+                  - id: 6720c0a1b2c3d4e5f6a7d399
+                    visitTypeId: 6720c0a1b2c3d4e5f6a7b801
+                    name:
+                      cs-CZ: Zimní nabídka ve dvou hotelech
+                      de: Winterangebot in zwei Hotels
+                    percentage: 15
+                    from: "2027-01-04"
+                    to: "2027-02-28"
+                    appliesTo:
+                      - hotelId: 6720c0a1b2c3d4e5f6a7c101
+                        roomTypeIds:
+                          - 6720c0a1b2c3d4e5f6a7f101
+                          - 6720c0a1b2c3d4e5f6a7f102
+                      - hotelId: 6720c0a1b2c3d4e5f6a7c103
+                        roomTypeIds: null
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -16208,6 +16289,24 @@ components:
             roomTypeIds:
               - 6720c0a1b2c3d4e5f6a7f101
               - 6720c0a1b2c3d4e5f6a7f102
+    ListedPromotion:
+      description: A promotion from the standalone list, with its visit type and full hotel scope.
+      allOf:
+        - $ref: "#/components/schemas/Promotion"
+        - type: object
+          required:
+            - visitTypeId
+          properties:
+            visitTypeId:
+              type: string
+              pattern: ^[0-9a-fA-F]{24}$
+              description: Visit type the promotion belongs to.
+            appliesTo:
+              type: array
+              minItems: 1
+              items:
+                $ref: "#/components/schemas/PromotionHotelScope"
+              description: Full hotel and room type scope. A promotion that applies to all hotels lists each active hotel that sells the visit type.
     PriceFromPeriodMinimum:
       type: object
       additionalProperties: false
