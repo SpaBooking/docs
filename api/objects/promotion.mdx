@@ -40,7 +40,14 @@ type. It is not offered for new bookings, is missing from the hotel's room
 catalog, and does not count in price periods. Skip ids that you cannot find in
 the catalog.
 
-Promotions are ordered by `from`, then `id`.
+Embedded promotions are ordered by `from`, then `id`.
+
+## Promotion list entries
+
+Each item in the [promotions list](/api/v2/reference/promotions/list-promotions)
+includes `visitTypeId`, the ID of the visit type it belongs to. In this list,
+`appliesTo` is always an array. A promotion for all hotels lists each active
+hotel that sells the visit type, with `roomTypeIds: null`.
 
 ## Example: selected room types of one hotel
 

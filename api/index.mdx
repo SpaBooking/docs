@@ -29,10 +29,13 @@ Visit types (`/visit-types`) are the stay packages hotels sell. Read
 [Visit types](/api/visit-types) for their behavior and the
 [Visit type object](/api/objects/visit-type) for their fields.
 
+Use the [promotions list](/api/v2/reference/promotions/list-promotions) to
+find discounts across visit types.
+
 ## IDs
 
 Hotels, room types, and visit types use a 24-character hex string as `id`.
-The draft [procedure catalogue](/api/objects/procedure#catalogue-and-indications)
+The [procedure catalogue](/api/objects/procedure#catalogue-and-indications)
 uses stable string IDs such as `kohlensaeurebad`.
 
 ## Dates
@@ -75,10 +78,9 @@ Set the `Accept-Language` header (BCP 47 tags) to choose which locale keys local
 
 [Read the pagination guide](/api/pagination).
 
-Hotel, room type, and visit type list responses are `{ data, pagination }`;
-pass the previous response's `nextCursor` back as `cursor` to fetch the next
-page. The amenity dictionary and draft procedure catalogue return `{ data }`
-in one response.
+Hotel, room type, and visit type lists return `{ data, pagination }`. Pass
+`nextCursor` back as `cursor` to fetch the next page. The amenity dictionary,
+procedure catalogue, and promotions list return `{ data }` in one response.
 
 ## Search
 
