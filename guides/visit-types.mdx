@@ -57,6 +57,12 @@ and `board.meals` as what is included and what the guest can change. The
 tells you whether a chosen arrival and length is permitted. Check whether a
 room is free when the guest chooses dates.
 
+## What's included
+
+Show meals, treatment, and other inclusions first. Then add
+[`extras`](/api/objects/visit-type#extra-services) in the order they appear in
+the response. Skip any line with a `null` translation in the page's language.
+
 ## Price periods
 
 Load the price table of the selected hotel with:

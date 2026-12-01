@@ -3995,8 +3995,8 @@ paths:
         rules.
 
         The response examples are `GET /visit-types` without query parameters (`without-expansions`) and
-        the same request with `expand=hotel` (`expand-hotel`), both sent with the company's own
-        website key and `Accept-Language: cs-CZ,de` on 2026-11-03.
+        the same request with `expand=hotel` (`expand-hotel`). Both use the company's own
+        website key and `Accept-Language: cs-CZ,de`. Example prices are shown as of 2026-11-03.
 
         `treatment.procedures.items[].images` contains procedure photos from the listed hotels; request `expand=procedures` for shared catalogue details. The `expand-procedures` response example uses `GET /api/v2/visit-types?expand=procedures` with `Accept-Language: cs-CZ,de` and the same public key as the response without expansions.
       parameters:
@@ -4226,6 +4226,11 @@ paths:
                               - code: drinking_cure
                                 count: 14
                                 images: []
+                        extras:
+                          - cs-CZ: Uvítací nápoj
+                            de: Begrüßungsgetränk
+                          - cs-CZ: Prohlídka města
+                            de: null
                         priceFrom:
                           CZK:
                             perPersonPerNight:
@@ -4572,6 +4577,7 @@ paths:
                               - code: aroma_massage
                                 count: null
                                 images: []
+                        extras: []
                         priceFrom:
                           CZK:
                             perPersonPerNight:
@@ -4990,6 +4996,7 @@ paths:
                               - code: drinking_cure
                                 count: 14
                                 images: []
+                        extras: []
                         priceFrom: null
                         promotions:
                           - id: 6720c0a1b2c3d4e5f6a7d311
@@ -5102,6 +5109,7 @@ paths:
                             per: week
                             selection: hotel_offer
                             items: []
+                        extras: []
                         priceFrom:
                           EUR:
                             perPersonPerNight:
@@ -5311,6 +5319,11 @@ paths:
                               - code: drinking_cure
                                 count: 14
                                 images: []
+                        extras:
+                          - cs-CZ: Uvítací nápoj
+                            de: Begrüßungsgetränk
+                          - cs-CZ: Prohlídka města
+                            de: null
                         priceFrom:
                           CZK:
                             perPersonPerNight:
@@ -5669,6 +5682,7 @@ paths:
                               - code: aroma_massage
                                 count: null
                                 images: []
+                        extras: []
                         priceFrom:
                           CZK:
                             perPersonPerNight:
@@ -6099,6 +6113,7 @@ paths:
                               - code: drinking_cure
                                 count: 14
                                 images: []
+                        extras: []
                         priceFrom: null
                         promotions:
                           - id: 6720c0a1b2c3d4e5f6a7d311
@@ -6223,6 +6238,7 @@ paths:
                             per: week
                             selection: hotel_offer
                             items: []
+                        extras: []
                         priceFrom:
                           EUR:
                             perPersonPerNight:
@@ -6587,6 +6603,11 @@ paths:
                                     de: Tägliches Trinken kleiner, ärztlich verordneter Mengen einer bestimmten Heilquelle – meist morgens vor dem Frühstück, direkt am Brunnen. Der Kurarzt legt Quelle, Menge und Trinkweise für Sie fest.
                                   indications: [digestion_metabolism]
                                   primaryIndications: [digestion_metabolism]
+                        extras:
+                          - cs-CZ: Uvítací nápoj
+                            de: Begrüßungsgetränk
+                          - cs-CZ: Prohlídka města
+                            de: null
                         priceFrom:
                           CZK:
                             perPersonPerNight:
@@ -7005,6 +7026,7 @@ paths:
                                     de: Sanfte Massage mit ätherischen Ölen – weniger auf Druck als auf Ruhe und Entspannung ausgelegt.
                                   indications: [nervous_system]
                                   primaryIndications: []
+                        extras: []
                         priceFrom:
                           CZK:
                             perPersonPerNight:
@@ -7567,6 +7589,7 @@ paths:
                                     de: Tägliches Trinken kleiner, ärztlich verordneter Mengen einer bestimmten Heilquelle – meist morgens vor dem Frühstück, direkt am Brunnen. Der Kurarzt legt Quelle, Menge und Trinkweise für Sie fest.
                                   indications: [digestion_metabolism]
                                   primaryIndications: [digestion_metabolism]
+                        extras: []
                         priceFrom: null
                         promotions:
                           - id: 6720c0a1b2c3d4e5f6a7d311
@@ -7679,6 +7702,7 @@ paths:
                             per: week
                             selection: hotel_offer
                             items: []
+                        extras: []
                         priceFrom:
                           EUR:
                             perPersonPerNight:
@@ -7836,8 +7860,8 @@ paths:
         stay with price coverage are returned; room capacity is not checked. See the
         [package page guide](/guides/visit-types#price-periods).
 
-        The response examples are sent with the company's own website key and
-        `Accept-Language: cs-CZ,de` on 2026-11-03:
+        The response examples use the company's own website key and `Accept-Language: cs-CZ,de`.
+        Example prices are shown as of 2026-11-03.
 
         - `without-expansions`: `GET /visit-types/6720c0a1b2c3d4e5f6a7b801`
         - `expand-hotel`: the same request with `expand=hotel`
@@ -7963,6 +7987,11 @@ paths:
                           - code: drinking_cure
                             count: 14
                             images: []
+                    extras:
+                      - cs-CZ: Uvítací nápoj
+                        de: Begrüßungsgetränk
+                      - cs-CZ: Prohlídka města
+                        de: null
                     priceFrom:
                       CZK:
                         perPersonPerNight:
@@ -8320,6 +8349,11 @@ paths:
                           - code: drinking_cure
                             count: 14
                             images: []
+                    extras:
+                      - cs-CZ: Uvítací nápoj
+                        de: Begrüßungsgetränk
+                      - cs-CZ: Prohlídka města
+                        de: null
                     priceFrom:
                       CZK:
                         perPersonPerNight:
@@ -8675,6 +8709,7 @@ paths:
                         per: week
                         selection: hotel_offer
                         items: []
+                    extras: []
                     priceFrom:
                       EUR:
                         perPersonPerNight:
@@ -8877,6 +8912,7 @@ paths:
                           - code: drinking_cure
                             count: 14
                             images: []
+                    extras: []
                     priceFrom:
                       EUR:
                         perPersonPerNight:
@@ -10336,6 +10372,7 @@ paths:
                           - code: drinking_cure
                             count: 14
                             images: []
+                    extras: []
                     priceFrom:
                       EUR:
                         perPersonPerNight:
@@ -11385,6 +11422,7 @@ paths:
                           - code: drinking_cure
                             count: 14
                             images: []
+                    extras: []
                     priceFrom:
                       EUR:
                         perPersonPerNight:
@@ -11579,6 +11617,7 @@ paths:
                           - code: drinking_cure
                             count: 14
                             images: []
+                    extras: []
                     priceFrom: null
                     priceFromPeriods: []
                     promotions:
@@ -11823,6 +11862,11 @@ paths:
                                 de: Tägliches Trinken kleiner, ärztlich verordneter Mengen einer bestimmten Heilquelle – meist morgens vor dem Frühstück, direkt am Brunnen. Der Kurarzt legt Quelle, Menge und Trinkweise für Sie fest.
                               indications: [digestion_metabolism]
                               primaryIndications: [digestion_metabolism]
+                    extras:
+                      - cs-CZ: Uvítací nápoj
+                        de: Begrüßungsgetränk
+                      - cs-CZ: Prohlídka města
+                        de: null
                     priceFrom:
                       CZK:
                         perPersonPerNight:
@@ -13787,6 +13831,7 @@ components:
         - validity
         - arrival
         - treatment
+        - extras
         - priceFrom
         - promotions
         - hotelListings
@@ -13872,6 +13917,12 @@ components:
           $ref: "#/components/schemas/VisitTypeArrival"
         treatment:
           $ref: "#/components/schemas/Treatment"
+        extras:
+          type: array
+          items:
+            $ref: "#/components/schemas/LocalizedString"
+          description: >-
+            Extra services included in the package price, in display order. Returns `[]` when the package has none.
         priceFrom:
           type: object
           nullable: true
@@ -14033,6 +14084,11 @@ components:
               - code: drinking_cure
                 count: 14
                 images: []
+        extras:
+          - cs-CZ: Uvítací nápoj
+            de: Begrüßungsgetränk
+          - cs-CZ: Prohlídka města
+            de: null
         priceFrom:
           CZK:
             perPersonPerNight:
