@@ -4,10 +4,10 @@ description: "A shared catalogue procedure with localized name and description, 
 openapi-schema: "/api/v2/openapi.yaml Procedure"
 ---
 
-A procedure is identified by `code` and carries a localized `label` and
-`description`, a `category` with its own `code` and localized `label`, and
-`naturalSource`. The description is shared by every hotel. Texts follow
-[Localization](/api/localization); a missing translation is `null`.
+A procedure has a `code`, a name (`label`), a `description`, a `category`, and
+a `naturalSource`. Every hotel uses the same description. See
+[Localization](/api/localization) for language options. A missing translation
+is `null`.
 
 Hotel and package responses contain assignments that reference this object
 by `code`. Use [expand=procedures](/api/expand#procedure-details) to include
@@ -41,29 +41,17 @@ it as `procedure`. Hotel photos and package counts belong to the
 
 ## Catalogue and indications
 
-<Note>
-The procedure catalogue endpoints and the `indications` and
-`primaryIndications` fields are draft.
-</Note>
+Use `id` from the [procedure list](/api/v2/reference/procedures/list-procedures)
+to [get a procedure](/api/v2/reference/procedures/get-a-procedure). Use `code`
+to match it with hotel and package assignments. The catalogue currently
+returns an empty `images` array.
 
-Use the [catalogue list](/api/v2/reference/procedures/list-procedures) to get
-every procedure, including ones no hotel currently offers. Each catalogue item
-adds `id` and `images`. Use the item’s `id` with the
-[detail endpoint](/api/v2/reference/procedures/get-a-procedure) and its `code`
-to match hotel and package assignments. Catalogue `images` are reserved for
-default photos and currently return `[]`.
+`indications` lists the [indication codes](/api/objects/hotel#structured-profile)
+for the procedure. `primaryIndications` lists the codes for which the procedure
+is featured. On an indication page, use `primaryIndications` to decide which
+procedures to highlight.
 
-`indications` lists the catalogue links for a procedure using the same codes
-as [hotel indications](/api/objects/hotel#structured-profile). The field is also
-returned inside the `procedure` object expanded on hotel and package
-assignments. An empty array means the catalogue has no recorded links for the
-procedure.
-
-`primaryIndications` is the subset of `indications` for which the catalogue
-features this procedure. On an indication page, highlight procedures whose
-`primaryIndications` contains that page’s indication code. The flag applies
-to a specific procedure and indication. Expanded hotel and package procedures
-include the same field.
+Both fields also appear with `expand=procedures` in hotel and package responses.
 
 ## Natural sources
 

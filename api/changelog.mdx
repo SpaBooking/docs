@@ -5,14 +5,13 @@ icon: "clock-rotate-left"
 hidden: true
 ---
 
-## Draft
+## Promotions and procedure catalogue
 
-- The [promotions list](/api/v2/reference/promotions/list-promotions) adds
-  `GET /promotions` with visit type and hotel filters. Each result includes
-  its visit type and the applicable hotel and room type scope.
+- Use [`GET /promotions`](/api/v2/reference/promotions/list-promotions) to find
+  current and upcoming promotions by hotel or visit type.
 - The [procedure catalogue](/api/objects/procedure#catalogue-and-indications)
-  adds list and detail endpoints with indication links. Expanded hotel and
-  visit type procedures also include `indications` and `primaryIndications`.
+  has list and detail endpoints. Both return `indications` and
+  `primaryIndications`, which also appear with `expand=procedures`.
 
 ## 2026-11-13
 

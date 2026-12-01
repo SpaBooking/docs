@@ -132,17 +132,21 @@ paths:
       summary: List promotions
       operationId: listPromotions
       description: |
-        **Draft** · List current and future [promotions](/api/objects/promotion#promotion-list-entries)
-        on available visit types for the channel of your [public key](/api/authentication#channels-and-scope).
-        The API uses the UTC calendar day to determine whether a promotion has ended.
+        Get [current and upcoming promotions](/api/objects/promotion#promotion-list-entries)
+        for your [channel](/api/authentication#channels-and-scope) on
+        [available visit types](/api/visit-types#publication-and-availability).
+        The list uses the UTC date to decide whether a promotion has ended.
 
-        Filter by hotel, visit type, or both. Each promotion includes its full
-        hotel and room type scope. The list is ordered by start date, then
-        discount percentage descending, then promotion ID and visit type ID.
-        The response contains the full list without pagination.
+        Filter by hotel, visit type, or both. Each result still lists all hotels
+        and room types it covers. Earlier start dates come first, with larger
+        discounts first when dates match. All results come in one response.
 
-        The example uses `GET /promotions?hotelId=6720c0a1b2c3d4e5f6a7c101&visitTypeId=6720c0a1b2c3d4e5f6a7b801`
-        with `Accept-Language: cs-CZ,de` and a public key whose channel can see the promotion.
+        Find promotions for a hotel and visit type, with names in Czech and German.
+
+        ```http
+        GET /api/v2/promotions?hotelId=6720c0a1b2c3d4e5f6a7c101&visitTypeId=6720c0a1b2c3d4e5f6a7b801
+        Accept-Language: cs-CZ,de
+        ```
       parameters:
         - name: hotelId
           in: query
@@ -211,12 +215,16 @@ paths:
       summary: List procedures
       operationId: listProcedures
       description: |
-        **Draft** · Returns the shared [procedure catalogue](/api/objects/procedure)
-        in catalogue order in a single response. Includes procedures without a hotel
-        assignment. Filters match exact codes and combine with AND.
+        Get the full [procedure catalogue](/api/objects/procedure) in one response,
+        including procedures without a hotel listing. Use the codes listed for
+        each filter. A procedure must match every filter you send.
 
-        The example uses `?category=hydrotherapy&naturalSource=carbon_dioxide`
-        and `Accept-Language: cs-CZ,de`.
+        Find hydrotherapy procedures that use carbon dioxide, with text in Czech and German.
+
+        ```http
+        GET /api/v2/procedures?category=hydrotherapy&naturalSource=carbon_dioxide
+        Accept-Language: cs-CZ,de
+        ```
       parameters:
         - name: category
           in: query
@@ -227,7 +235,7 @@ paths:
           in: query
           schema:
             $ref: "#/components/schemas/TreatmentIndicationCode"
-          description: Match a code in the procedure's indications array.
+          description: Filter by a code in the procedure's `indications`.
         - name: naturalSource
           in: query
           schema:
@@ -286,16 +294,22 @@ paths:
       summary: Get a procedure
       operationId: getProcedure
       description: |
-        **Draft** · Returns one [catalogue procedure](/api/objects/procedure)
-        identified by the `id` returned by the list. The example uses
-        `GET /procedures/kohlensaeurebad` with `Accept-Language: cs-CZ,de`.
+        Get details for a [procedure](/api/objects/procedure) using its `id` from
+        the [procedure list](/api/v2/reference/procedures/list-procedures).
+
+        Get the carbon dioxide bath with text in Czech and German.
+
+        ```http
+        GET /api/v2/procedures/kohlensaeurebad
+        Accept-Language: cs-CZ,de
+        ```
       parameters:
         - name: id
           in: path
           required: true
           schema:
             type: string
-          description: Stable catalogue ID, for example kohlensaeurebad.
+          description: Procedure ID from the catalogue, such as kohlensaeurebad.
         - $ref: "#/components/parameters/AcceptLanguage"
         - $ref: "#/components/parameters/RequestId"
       responses:
@@ -16040,13 +16054,15 @@ components:
           items:
             $ref: "#/components/schemas/TreatmentIndicationCode"
           uniqueItems: true
-          description: Indication codes linked to this procedure in the catalogue. Empty when none are recorded.
+          description: Indication codes for this procedure. Empty when the procedure has no listed indications.
         primaryIndications:
           type: array
           items:
             $ref: "#/components/schemas/TreatmentIndicationCode"
           uniqueItems: true
-          description: The subset of indications for which this procedure is featured. Empty when none are featured.
+          description: >-
+            Indication codes for which this is a featured procedure. Each code also
+            appears in indications. The list is empty when there are none.
       not:
         type: object
         required:
@@ -16290,7 +16306,7 @@ components:
               - 6720c0a1b2c3d4e5f6a7f101
               - 6720c0a1b2c3d4e5f6a7f102
     ListedPromotion:
-      description: A promotion from the standalone list, with its visit type and full hotel scope.
+      description: A promotion with its visit type and the hotels and room types it covers.
       allOf:
         - $ref: "#/components/schemas/Promotion"
         - type: object
@@ -16306,7 +16322,7 @@ components:
               minItems: 1
               items:
                 $ref: "#/components/schemas/PromotionHotelScope"
-              description: Full hotel and room type scope. A promotion that applies to all hotels lists each active hotel that sells the visit type.
+              description: The hotels and room types covered. A promotion for all hotels lists each active hotel that sells the visit type.
     PriceFromPeriodMinimum:
       type: object
       additionalProperties: false

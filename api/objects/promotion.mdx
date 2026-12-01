@@ -44,11 +44,10 @@ Embedded promotions are ordered by `from`, then `id`.
 
 ## Promotion list entries
 
-The [promotions list](/api/v2/reference/promotions/list-promotions) is in
-**Draft**. It adds `visitTypeId` to identify the visit type of each promotion.
-In this list, `appliesTo` is always an array. A promotion that applies to
-every hotel lists each active hotel that sells the visit type, with
-`roomTypeIds: null` for each one.
+Each item in the [promotions list](/api/v2/reference/promotions/list-promotions)
+includes `visitTypeId`, the ID of the visit type it belongs to. In this list,
+`appliesTo` is always an array. A promotion for all hotels lists each active
+hotel that sells the visit type, with `roomTypeIds: null`.
 
 ## Example: selected room types of one hotel
 
