@@ -116,6 +116,7 @@ website key. Ended promotions, which the detail returns with
 breakfast, lunch, and dinner are included too; dropping it leaves those meals
 in place. Drinks served with a meal are a property of the hotel's
 [meal services](/api/objects/hotel#structured-profile), not of the package.
+[`extras`](#extra-services) covers services beyond these meals and drinks.
 
 The following board is half board with lunch available as an add-on:
 
@@ -176,6 +177,16 @@ shows how periods permit a stay.
 
 `treatment` is a [Treatment](/api/objects/treatment) object: the included
 examinations and the procedure allowance with its selection mode.
+
+## Extra services
+
+`extras` lists package-specific services included in the price, such as a
+festive dinner or a workshop. The list and detail endpoints return them in
+the order set for the package, or `[]` if there are none.
+
+Each item is a [localized string](/api/objects/localized-string). Use
+[`Accept-Language`](/api/localization) to select languages. A missing
+translation is `null`, even when the Czech text is available.
 
 ## Prices and promotions
 
