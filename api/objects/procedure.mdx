@@ -34,8 +34,7 @@ it as `procedure`. Hotel photos and package counts belong to the
     "cs-CZ": "Koupel v minerální vodě s oxidem uhličitým při 28–34 °C. Tradičně se používá k úpravě krevního tlaku a k odlehčení srdce.",
     "de": "Bad in kohlensäurehaltigem Mineralwasser bei 28–34 °C. Wird traditionell angewendet, um den Blutdruck zu regulieren und das Herz zu entlasten."
   },
-  "indications": ["diabetes", "cardiovascular", "nervous_system", "oncology_aftercare", "digestion_metabolism", "gynecology", "prevention"],
-  "primaryIndications": ["diabetes", "cardiovascular", "nervous_system", "oncology_aftercare", "digestion_metabolism"]
+  "indications": ["diabetes", "cardiovascular", "nervous_system", "oncology_aftercare", "digestion_metabolism", "gynecology", "prevention"]
 }
 ```
 
@@ -47,11 +46,8 @@ to match it with hotel and package assignments. The catalogue currently
 returns an empty `images` array.
 
 `indications` lists the [indication codes](/api/objects/hotel#structured-profile)
-for the procedure. `primaryIndications` lists the codes for which the procedure
-is featured. On an indication page, use `primaryIndications` to decide which
-procedures to highlight.
-
-Both fields also appear with `expand=procedures` in hotel and package responses.
+for the procedure in catalogue order. This list also appears with
+`expand=procedures` in hotel and package responses.
 
 ## Natural sources
 
@@ -125,6 +121,23 @@ the label in the requested languages. New codes can be added; see
 | `group_exercise` | `physiotherapy` | Group therapeutic exercise |
 | `group_pool_exercise` | `physiotherapy` | Group therapeutic pool exercise |
 | `breathing_exercise` | `physiotherapy` | Breathing exercise |
+| `additive_bath_with_wrap` | `hydrotherapy` | Additive bath with wrap |
+| `manual_underwater_massage` | `hydrotherapy` | Manual underwater massage |
+| `soft_tissue_therapy` | `physiotherapy` | Soft tissue techniques |
+| `interferential_current_therapy` | `electrotherapy` | Interferential current therapy |
+| `trabert_current_therapy` | `electrotherapy` | Träbert current therapy |
+| `electrical_stimulation` | `electrotherapy` | Electrical stimulation |
+| `shortwave_diathermy` | `electrotherapy` | Shortwave diathermy |
+| `laser_therapy` | `other` | Laser therapy |
+| `vacuum_compression_therapy` | `other` | Vacuum compression therapy |
+| `polarized_light_therapy` | `other` | Polarized light therapy |
+| `scottish_douche` | `hydrotherapy` | Scottish douche |
+| `mechanical_multimassage` | `physiotherapy` | Mechanical multimassage |
+| `indian_head_massage` | `wellness` | Indian head massage |
+| `cupping` | `wellness` | Cupping |
+| `thermomineral_pack` | `thermotherapy` | Thermomineral pack |
+| `individual_pool_exercise` | `physiotherapy` | Individual therapeutic pool exercise |
+| `whirlpool_hand_bath` | `hydrotherapy` | Whirlpool hand bath |
 
 ## Category codes
 

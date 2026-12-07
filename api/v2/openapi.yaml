@@ -279,7 +279,6 @@ paths:
                       cs-CZ: Koupel v minerální vodě s oxidem uhličitým při 28–34 °C. Tradičně se používá k úpravě krevního tlaku a k odlehčení srdce.
                       de: Bad in kohlensäurehaltigem Mineralwasser bei 28–34 °C. Wird traditionell angewendet, um den Blutdruck zu regulieren und das Herz zu entlasten.
                     indications: [diabetes, cardiovascular, nervous_system, oncology_aftercare, digestion_metabolism, gynecology, prevention]
-                    primaryIndications: [diabetes, cardiovascular, nervous_system, oncology_aftercare, digestion_metabolism]
                     images: []
         "400":
           $ref: "#/components/responses/BadRequest"
@@ -1476,7 +1475,6 @@ paths:
                                 cs-CZ: Zahřátá rašelina se přikládá cíleně na jednotlivá místa těla – hluboké, dlouho trvající teplo pro klouby a záda.
                                 de: Erwärmtes Moor wird gezielt auf einzelne Körperstellen aufgelegt – tiefe, lang anhaltende Wärme für Gelenke und Rücken.
                               indications: [musculoskeletal, gynecology, dermatology]
-                              primaryIndications: [musculoskeletal, gynecology]
                           - code: peat_bath
                             images: []
                             procedure:
@@ -1494,7 +1492,6 @@ paths:
                                 cs-CZ: Koupel v zahřáté přírodní rašelině s minerální vodou – teplo proniká hluboko do tkání a dlouho vydrží. Hlavní procedura při onemocněních pohybového aparátu a gynekologických indikacích.
                                 de: Bad in erwärmtem Naturmoor mit Mineralwasser – die Wärme dringt tief ins Gewebe und hält lange an. Die zentrale Anwendung bei Erkrankungen des Bewegungsapparats und gynäkologischen Indikationen.
                               indications: [musculoskeletal, gynecology, dermatology]
-                              primaryIndications: [musculoskeletal, gynecology]
                           - code: classic_full_body_massage
                             images: []
                             procedure:
@@ -1512,7 +1509,6 @@ paths:
                                 cs-CZ: Masér zpracovává svalstvo jemnými až hloubkovými hmaty – uvolňuje napětí a povzbuzuje prokrvení.
                                 de: Der Masseur bearbeitet die Muskulatur mit sanften bis tiefen Griffen – löst Verspannungen und regt die Durchblutung an.
                               indications: [prevention, musculoskeletal, diabetes, gynecology, cardiovascular, nervous_system]
-                              primaryIndications: [prevention]
                           - code: aroma_massage
                             images: []
                             procedure:
@@ -1530,7 +1526,6 @@ paths:
                                 cs-CZ: Jemná masáž s éterickými oleji – zaměřená méně na tlak a více na klid a uvolnění.
                                 de: Sanfte Massage mit ätherischen Ölen – weniger auf Druck als auf Ruhe und Entspannung ausgelegt.
                               indications: [nervous_system]
-                              primaryIndications: []
                           - code: inhalation
                             images: []
                             procedure:
@@ -1548,7 +1543,6 @@ paths:
                                 cs-CZ: Vdechuje se jemně rozprášená minerální voda – zvlhčuje dýchací cesty a usnadňuje odkašlávání. Používá se při potížích dýchacích cest.
                                 de: Fein vernebeltes Mineralwasser wird eingeatmet – befeuchtet die Atemwege und erleichtert das Abhusten. Angewendet bei Atemwegsbeschwerden.
                               indications: [oncology_aftercare, prevention]
-                              primaryIndications: []
                         staffLanguages:
                           - cs
                           - de
@@ -1942,7 +1936,6 @@ paths:
                                 cs-CZ: Koupel v minerální vodě s oxidem uhličitým při 28–34 °C. Tradičně se používá k úpravě krevního tlaku a k odlehčení srdce.
                                 de: Bad in kohlensäurehaltigem Mineralwasser bei 28–34 °C. Wird traditionell angewendet, um den Blutdruck zu regulieren und das Herz zu entlasten.
                               indications: [diabetes, cardiovascular, nervous_system, oncology_aftercare, digestion_metabolism, gynecology, prevention]
-                              primaryIndications: [diabetes, cardiovascular, nervous_system, oncology_aftercare, digestion_metabolism]
                           - code: peat_wrap
                             images: []
                             procedure:
@@ -1960,7 +1953,6 @@ paths:
                                 cs-CZ: Zahřátá rašelina se přikládá cíleně na jednotlivá místa těla – hluboké, dlouho trvající teplo pro klouby a záda.
                                 de: Erwärmtes Moor wird gezielt auf einzelne Körperstellen aufgelegt – tiefe, lang anhaltende Wärme für Gelenke und Rücken.
                               indications: [musculoskeletal, gynecology, dermatology]
-                              primaryIndications: [musculoskeletal, gynecology]
                           - code: peat_bath
                             images: []
                             procedure:
@@ -1978,7 +1970,6 @@ paths:
                                 cs-CZ: Koupel v zahřáté přírodní rašelině s minerální vodou – teplo proniká hluboko do tkání a dlouho vydrží. Hlavní procedura při onemocněních pohybového aparátu a gynekologických indikacích.
                                 de: Bad in erwärmtem Naturmoor mit Mineralwasser – die Wärme dringt tief ins Gewebe und hält lange an. Die zentrale Anwendung bei Erkrankungen des Bewegungsapparats und gynäkologischen Indikationen.
                               indications: [musculoskeletal, gynecology, dermatology]
-                              primaryIndications: [musculoskeletal, gynecology]
                           - code: classic_full_body_massage
                             images: []
                             procedure:
@@ -1996,7 +1987,6 @@ paths:
                                 cs-CZ: Masér zpracovává svalstvo jemnými až hloubkovými hmaty – uvolňuje napětí a povzbuzuje prokrvení.
                                 de: Der Masseur bearbeitet die Muskulatur mit sanften bis tiefen Griffen – löst Verspannungen und regt die Durchblutung an.
                               indications: [prevention, musculoskeletal, diabetes, gynecology, cardiovascular, nervous_system]
-                              primaryIndications: [prevention]
                           - code: aroma_massage
                             images: []
                             procedure:
@@ -2014,7 +2004,6 @@ paths:
                                 cs-CZ: Jemná masáž s éterickými oleji – zaměřená méně na tlak a více na klid a uvolnění.
                                 de: Sanfte Massage mit ätherischen Ölen – weniger auf Druck als auf Ruhe und Entspannung ausgelegt.
                               indications: [nervous_system]
-                              primaryIndications: []
                           - code: inhalation
                             images: []
                             procedure:
@@ -2032,7 +2021,6 @@ paths:
                                 cs-CZ: Vdechuje se jemně rozprášená minerální voda – zvlhčuje dýchací cesty a usnadňuje odkašlávání. Používá se při potížích dýchacích cest.
                                 de: Fein vernebeltes Mineralwasser wird eingeatmet – befeuchtet die Atemwege und erleichtert das Abhusten. Angewendet bei Atemwegsbeschwerden.
                               indications: [oncology_aftercare, prevention]
-                              primaryIndications: []
                           - code: drinking_cure
                             images: []
                             procedure:
@@ -2050,7 +2038,6 @@ paths:
                                 cs-CZ: Každodenní pití malých, lékařem předepsaných dávek určitého léčivého pramene – většinou ráno před snídaní přímo u pramene. Lázeňský lékař vám určí pramen, množství a způsob pití.
                                 de: Tägliches Trinken kleiner, ärztlich verordneter Mengen einer bestimmten Heilquelle – meist morgens vor dem Frühstück, direkt am Brunnen. Der Kurarzt legt Quelle, Menge und Trinkweise für Sie fest.
                               indications: [digestion_metabolism]
-                              primaryIndications: [digestion_metabolism]
                         staffLanguages:
                           - cs
                           - de
@@ -3203,7 +3190,6 @@ paths:
                             cs-CZ: Koupel v minerální vodě s oxidem uhličitým při 28–34 °C. Tradičně se používá k úpravě krevního tlaku a k odlehčení srdce.
                             de: Bad in kohlensäurehaltigem Mineralwasser bei 28–34 °C. Wird traditionell angewendet, um den Blutdruck zu regulieren und das Herz zu entlasten.
                           indications: [diabetes, cardiovascular, nervous_system, oncology_aftercare, digestion_metabolism, gynecology, prevention]
-                          primaryIndications: [diabetes, cardiovascular, nervous_system, oncology_aftercare, digestion_metabolism]
                       - code: peat_wrap
                         images: []
                         procedure:
@@ -3221,7 +3207,6 @@ paths:
                             cs-CZ: Zahřátá rašelina se přikládá cíleně na jednotlivá místa těla – hluboké, dlouho trvající teplo pro klouby a záda.
                             de: Erwärmtes Moor wird gezielt auf einzelne Körperstellen aufgelegt – tiefe, lang anhaltende Wärme für Gelenke und Rücken.
                           indications: [musculoskeletal, gynecology, dermatology]
-                          primaryIndications: [musculoskeletal, gynecology]
                       - code: peat_bath
                         images: []
                         procedure:
@@ -3239,7 +3224,6 @@ paths:
                             cs-CZ: Koupel v zahřáté přírodní rašelině s minerální vodou – teplo proniká hluboko do tkání a dlouho vydrží. Hlavní procedura při onemocněních pohybového aparátu a gynekologických indikacích.
                             de: Bad in erwärmtem Naturmoor mit Mineralwasser – die Wärme dringt tief ins Gewebe und hält lange an. Die zentrale Anwendung bei Erkrankungen des Bewegungsapparats und gynäkologischen Indikationen.
                           indications: [musculoskeletal, gynecology, dermatology]
-                          primaryIndications: [musculoskeletal, gynecology]
                       - code: classic_full_body_massage
                         images: []
                         procedure:
@@ -3257,7 +3241,6 @@ paths:
                             cs-CZ: Masér zpracovává svalstvo jemnými až hloubkovými hmaty – uvolňuje napětí a povzbuzuje prokrvení.
                             de: Der Masseur bearbeitet die Muskulatur mit sanften bis tiefen Griffen – löst Verspannungen und regt die Durchblutung an.
                           indications: [prevention, musculoskeletal, diabetes, gynecology, cardiovascular, nervous_system]
-                          primaryIndications: [prevention]
                       - code: aroma_massage
                         images: []
                         procedure:
@@ -3275,7 +3258,6 @@ paths:
                             cs-CZ: Jemná masáž s éterickými oleji – zaměřená méně na tlak a více na klid a uvolnění.
                             de: Sanfte Massage mit ätherischen Ölen – weniger auf Druck als auf Ruhe und Entspannung ausgelegt.
                           indications: [nervous_system]
-                          primaryIndications: []
                       - code: inhalation
                         images: []
                         procedure:
@@ -3293,7 +3275,6 @@ paths:
                             cs-CZ: Vdechuje se jemně rozprášená minerální voda – zvlhčuje dýchací cesty a usnadňuje odkašlávání. Používá se při potížích dýchacích cest.
                             de: Fein vernebeltes Mineralwasser wird eingeatmet – befeuchtet die Atemwege und erleichtert das Abhusten. Angewendet bei Atemwegsbeschwerden.
                           indications: [oncology_aftercare, prevention]
-                          primaryIndications: []
                       - code: drinking_cure
                         images: []
                         procedure:
@@ -3311,7 +3292,6 @@ paths:
                             cs-CZ: Každodenní pití malých, lékařem předepsaných dávek určitého léčivého pramene – většinou ráno před snídaní přímo u pramene. Lázeňský lékař vám určí pramen, množství a způsob pití.
                             de: Tägliches Trinken kleiner, ärztlich verordneter Mengen einer bestimmten Heilquelle – meist morgens vor dem Frühstück, direkt am Brunnen. Der Kurarzt legt Quelle, Menge und Trinkweise für Sie fest.
                           indications: [digestion_metabolism]
-                          primaryIndications: [digestion_metabolism]
                     staffLanguages:
                       - cs
                       - de
@@ -6485,7 +6465,6 @@ paths:
                                     cs-CZ: Koupel v minerální vodě s oxidem uhličitým při 28–34 °C. Tradičně se používá k úpravě krevního tlaku a k odlehčení srdce.
                                     de: Bad in kohlensäurehaltigem Mineralwasser bei 28–34 °C. Wird traditionell angewendet, um den Blutdruck zu regulieren und das Herz zu entlasten.
                                   indications: [diabetes, cardiovascular, nervous_system, oncology_aftercare, digestion_metabolism, gynecology, prevention]
-                                  primaryIndications: [diabetes, cardiovascular, nervous_system, oncology_aftercare, digestion_metabolism]
                               - code: peat_wrap
                                 count: 4
                                 images:
@@ -6524,7 +6503,6 @@ paths:
                                     cs-CZ: Zahřátá rašelina se přikládá cíleně na jednotlivá místa těla – hluboké, dlouho trvající teplo pro klouby a záda.
                                     de: Erwärmtes Moor wird gezielt auf einzelne Körperstellen aufgelegt – tiefe, lang anhaltende Wärme für Gelenke und Rücken.
                                   indications: [musculoskeletal, gynecology, dermatology]
-                                  primaryIndications: [musculoskeletal, gynecology]
                               - code: classic_full_body_massage
                                 count: 3
                                 images:
@@ -6563,7 +6541,6 @@ paths:
                                     cs-CZ: Masér zpracovává svalstvo jemnými až hloubkovými hmaty – uvolňuje napětí a povzbuzuje prokrvení.
                                     de: Der Masseur bearbeitet die Muskulatur mit sanften bis tiefen Griffen – löst Verspannungen und regt die Durchblutung an.
                                   indications: [prevention, musculoskeletal, diabetes, gynecology, cardiovascular, nervous_system]
-                                  primaryIndications: [prevention]
                               - code: drinking_cure
                                 count: 14
                                 images:
@@ -6602,7 +6579,6 @@ paths:
                                     cs-CZ: Každodenní pití malých, lékařem předepsaných dávek určitého léčivého pramene – většinou ráno před snídaní přímo u pramene. Lázeňský lékař vám určí pramen, množství a způsob pití.
                                     de: Tägliches Trinken kleiner, ärztlich verordneter Mengen einer bestimmten Heilquelle – meist morgens vor dem Frühstück, direkt am Brunnen. Der Kurarzt legt Quelle, Menge und Trinkweise für Sie fest.
                                   indications: [digestion_metabolism]
-                                  primaryIndications: [digestion_metabolism]
                         extras:
                           - cs-CZ: Uvítací nápoj
                             de: Begrüßungsgetränk
@@ -6986,7 +6962,6 @@ paths:
                                     cs-CZ: Masér zpracovává svalstvo jemnými až hloubkovými hmaty – uvolňuje napětí a povzbuzuje prokrvení.
                                     de: Der Masseur bearbeitet die Muskulatur mit sanften bis tiefen Griffen – löst Verspannungen und regt die Durchblutung an.
                                   indications: [prevention, musculoskeletal, diabetes, gynecology, cardiovascular, nervous_system]
-                                  primaryIndications: [prevention]
                               - code: aroma_massage
                                 count: null
                                 images:
@@ -7025,7 +7000,6 @@ paths:
                                     cs-CZ: Jemná masáž s éterickými oleji – zaměřená méně na tlak a více na klid a uvolnění.
                                     de: Sanfte Massage mit ätherischen Ölen – weniger auf Druck als auf Ruhe und Entspannung ausgelegt.
                                   indications: [nervous_system]
-                                  primaryIndications: []
                         extras: []
                         priceFrom:
                           CZK:
@@ -7471,7 +7445,6 @@ paths:
                                     cs-CZ: Koupel v minerální vodě s oxidem uhličitým při 28–34 °C. Tradičně se používá k úpravě krevního tlaku a k odlehčení srdce.
                                     de: Bad in kohlensäurehaltigem Mineralwasser bei 28–34 °C. Wird traditionell angewendet, um den Blutdruck zu regulieren und das Herz zu entlasten.
                                   indications: [diabetes, cardiovascular, nervous_system, oncology_aftercare, digestion_metabolism, gynecology, prevention]
-                                  primaryIndications: [diabetes, cardiovascular, nervous_system, oncology_aftercare, digestion_metabolism]
                               - code: peat_wrap
                                 count: 4
                                 images:
@@ -7510,7 +7483,6 @@ paths:
                                     cs-CZ: Zahřátá rašelina se přikládá cíleně na jednotlivá místa těla – hluboké, dlouho trvající teplo pro klouby a záda.
                                     de: Erwärmtes Moor wird gezielt auf einzelne Körperstellen aufgelegt – tiefe, lang anhaltende Wärme für Gelenke und Rücken.
                                   indications: [musculoskeletal, gynecology, dermatology]
-                                  primaryIndications: [musculoskeletal, gynecology]
                               - code: classic_full_body_massage
                                 count: 3
                                 images:
@@ -7549,7 +7521,6 @@ paths:
                                     cs-CZ: Masér zpracovává svalstvo jemnými až hloubkovými hmaty – uvolňuje napětí a povzbuzuje prokrvení.
                                     de: Der Masseur bearbeitet die Muskulatur mit sanften bis tiefen Griffen – löst Verspannungen und regt die Durchblutung an.
                                   indications: [prevention, musculoskeletal, diabetes, gynecology, cardiovascular, nervous_system]
-                                  primaryIndications: [prevention]
                               - code: drinking_cure
                                 count: 14
                                 images:
@@ -7588,7 +7559,6 @@ paths:
                                     cs-CZ: Každodenní pití malých, lékařem předepsaných dávek určitého léčivého pramene – většinou ráno před snídaní přímo u pramene. Lázeňský lékař vám určí pramen, množství a způsob pití.
                                     de: Tägliches Trinken kleiner, ärztlich verordneter Mengen einer bestimmten Heilquelle – meist morgens vor dem Frühstück, direkt am Brunnen. Der Kurarzt legt Quelle, Menge und Trinkweise für Sie fest.
                                   indications: [digestion_metabolism]
-                                  primaryIndications: [digestion_metabolism]
                         extras: []
                         priceFrom: null
                         promotions:
@@ -11744,7 +11714,6 @@ paths:
                                 cs-CZ: Koupel v minerální vodě s oxidem uhličitým při 28–34 °C. Tradičně se používá k úpravě krevního tlaku a k odlehčení srdce.
                                 de: Bad in kohlensäurehaltigem Mineralwasser bei 28–34 °C. Wird traditionell angewendet, um den Blutdruck zu regulieren und das Herz zu entlasten.
                               indications: [diabetes, cardiovascular, nervous_system, oncology_aftercare, digestion_metabolism, gynecology, prevention]
-                              primaryIndications: [diabetes, cardiovascular, nervous_system, oncology_aftercare, digestion_metabolism]
                           - code: peat_wrap
                             count: 4
                             images:
@@ -11783,7 +11752,6 @@ paths:
                                 cs-CZ: Zahřátá rašelina se přikládá cíleně na jednotlivá místa těla – hluboké, dlouho trvající teplo pro klouby a záda.
                                 de: Erwärmtes Moor wird gezielt auf einzelne Körperstellen aufgelegt – tiefe, lang anhaltende Wärme für Gelenke und Rücken.
                               indications: [musculoskeletal, gynecology, dermatology]
-                              primaryIndications: [musculoskeletal, gynecology]
                           - code: classic_full_body_massage
                             count: 3
                             images:
@@ -11822,7 +11790,6 @@ paths:
                                 cs-CZ: Masér zpracovává svalstvo jemnými až hloubkovými hmaty – uvolňuje napětí a povzbuzuje prokrvení.
                                 de: Der Masseur bearbeitet die Muskulatur mit sanften bis tiefen Griffen – löst Verspannungen und regt die Durchblutung an.
                               indications: [prevention, musculoskeletal, diabetes, gynecology, cardiovascular, nervous_system]
-                              primaryIndications: [prevention]
                           - code: drinking_cure
                             count: 14
                             images:
@@ -11861,7 +11828,6 @@ paths:
                                 cs-CZ: Každodenní pití malých, lékařem předepsaných dávek určitého léčivého pramene – většinou ráno před snídaní přímo u pramene. Lázeňský lékař vám určí pramen, množství a způsob pití.
                                 de: Tägliches Trinken kleiner, ärztlich verordneter Mengen einer bestimmten Heilquelle – meist morgens vor dem Frühstück, direkt am Brunnen. Der Kurarzt legt Quelle, Menge und Trinkweise für Sie fest.
                               indications: [digestion_metabolism]
-                              primaryIndications: [digestion_metabolism]
                     extras:
                       - cs-CZ: Uvítací nápoj
                         de: Begrüßungsgetränk
@@ -15335,6 +15301,23 @@ components:
         - group_exercise
         - group_pool_exercise
         - breathing_exercise
+        - additive_bath_with_wrap
+        - manual_underwater_massage
+        - soft_tissue_therapy
+        - interferential_current_therapy
+        - trabert_current_therapy
+        - electrical_stimulation
+        - shortwave_diathermy
+        - laser_therapy
+        - vacuum_compression_therapy
+        - polarized_light_therapy
+        - scottish_douche
+        - mechanical_multimassage
+        - indian_head_massage
+        - cupping
+        - thermomineral_pack
+        - individual_pool_exercise
+        - whirlpool_hand_bath
     TreatmentCategoryCode:
       type: string
       description: Procedure category code. See [Category codes](/api/objects/procedure#category-codes).
@@ -16085,7 +16068,6 @@ components:
         - naturalSource
         - description
         - indications
-        - primaryIndications
       properties:
         code:
           allOf:
@@ -16110,15 +16092,7 @@ components:
           items:
             $ref: "#/components/schemas/TreatmentIndicationCode"
           uniqueItems: true
-          description: Indication codes for this procedure. Empty when the procedure has no listed indications.
-        primaryIndications:
-          type: array
-          items:
-            $ref: "#/components/schemas/TreatmentIndicationCode"
-          uniqueItems: true
-          description: >-
-            Indication codes for which this is a featured procedure. Each code also
-            appears in indications. The list is empty when there are none.
+          description: Indication codes for this procedure in catalogue order. Empty when the procedure has no listed indications.
       not:
         type: object
         required:
@@ -16141,7 +16115,6 @@ components:
           cs-CZ: Koupel v minerální vodě s oxidem uhličitým při 28–34 °C. Tradičně se používá k úpravě krevního tlaku a k odlehčení srdce.
           de: Bad in kohlensäurehaltigem Mineralwasser bei 28–34 °C. Wird traditionell angewendet, um den Blutdruck zu regulieren und das Herz zu entlasten.
         indications: [diabetes, cardiovascular, nervous_system, oncology_aftercare, digestion_metabolism, gynecology, prevention]
-        primaryIndications: [diabetes, cardiovascular, nervous_system, oncology_aftercare, digestion_metabolism]
     CatalogueProcedure:
       allOf:
         - type: object
@@ -16175,7 +16148,6 @@ components:
           cs-CZ: Koupel v minerální vodě s oxidem uhličitým při 28–34 °C. Tradičně se používá k úpravě krevního tlaku a k odlehčení srdce.
           de: Bad in kohlensäurehaltigem Mineralwasser bei 28–34 °C. Wird traditionell angewendet, um den Blutdruck zu regulieren und das Herz zu entlasten.
         indications: [diabetes, cardiovascular, nervous_system, oncology_aftercare, digestion_metabolism, gynecology, prevention]
-        primaryIndications: [diabetes, cardiovascular, nervous_system, oncology_aftercare, digestion_metabolism]
         images: []
     HotelProcedureAssignment:
       type: object
