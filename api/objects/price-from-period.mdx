@@ -73,10 +73,15 @@ different minimum or fewer currencies than a wider hotel period, or be omitted
 when no permitted stay reaches it. Display the values of the selected table.
 Disabled room types are ignored: they set no prices and start no periods.
 
-Periods also end with each [validity](/api/objects/visit-type#validity)
-period of the package. With `toAppliesTo: "departure"`, the last night is
+Check the package's [validity](/api/objects/visit-type#validity).
+With `toAppliesTo: "departure"`, the last night is
 the night before `to`. With `toAppliesTo: "arrival"`, stays may continue
 after `to`, up to the maximum stay length and the available price coverage.
+
+**Draft** — When two departure-limited periods join on 31 January and
+1 February, the night of 31 January can be priced. If the rate changes on
+1 February, the January row ends on 31 January and the February row starts
+on 1 February. A missing nightly price still leaves a gap.
 
 ## Price metrics
 

@@ -40,18 +40,21 @@ A stay with arrival `a`, `nights` nights, and checkout `c` is permitted when:
 2. `a` satisfies [`arrival`](/api/objects/visit-type#stay-length-and-arrival):
    it falls on a permitted weekday, or it is one of the permitted dates.
 3. When [`validity`](/api/objects/visit-type#validity) is an array, at least
-   one period permits the stay on its own: `a` lies within the period, and
+   one returned period must permit the stay. `a` lies within the period, and
    for a departure-limited period `c` is on or before `to`.
 
-Overlapping periods are alternatives: one matching period is enough, and the
-limits of two periods never combine. A `validity` of `null` imposes no date
-restriction; `[]` permits no stay.
+Overlapping periods are alternatives. Test each returned period separately.
+A `validity` of `null` imposes no date restriction. An empty array permits no stay.
 
 For example, the period `2026-11-01` to `2027-03-31` with
 `toAppliesTo: "departure"` permits a seven-night stay from Saturday 20 March
 to 27 March 2027. A stay from Saturday 27 March to 3 April does not fit it,
-even when an April period exists. An overlapping arrival-limited period that
+if the next period starts on 2 April. An overlapping arrival-limited period that
 contains 27 March would permit that stay.
+
+**Draft** — Consecutive departure-limited periods appear as one
+[validity period](/api/objects/visit-type#validity). If the next period
+starts on 1 April and permits checkout on 3 April, the stay fits.
 
 The list filters `nights`, `arrivalFrom`, and `arrivalTo` apply these rules.
 Without an arrival window, `nights` checks only the stay length. With a
