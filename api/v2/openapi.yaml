@@ -13877,7 +13877,9 @@ components:
             $ref: "#/components/schemas/VisitTypeValidityPeriod"
           description: >-
             Current and future validity periods, ordered by `from`, then `to`. Null when no periods
-            are configured; empty when every configured period has ended. See
+            are configured. Empty when every configured period has ended.
+            Consecutive departure-limited periods form one period when
+            the next starts the day after the previous one ends. See
             [Validity](/api/objects/visit-type#validity).
         arrival:
           $ref: "#/components/schemas/VisitTypeArrival"
