@@ -3974,11 +3974,16 @@ paths:
         ignored. See [Visit types](/api/visit-types) for availability and stay
         rules.
 
-        The response examples are `GET /visit-types` without query parameters (`without-expansions`) and
-        the same request with `expand=hotel` (`expand-hotel`). Both use the company's own
-        website key and `Accept-Language: cs-CZ,de`. Example prices are shown as of 2026-11-03.
+        Each procedure's photos are in `treatment.procedures.groups[].items[].images`.
+        Use `expand=procedures` to include the [catalogue entry](/api/objects/procedure)
+        for each item.
 
-        `treatment.procedures.items[].images` contains procedure photos from the listed hotels; request `expand=procedures` for shared catalogue details. The `expand-procedures` response example uses `GET /api/v2/visit-types?expand=procedures` with `Accept-Language: cs-CZ,de` and the same public key as the response without expansions.
+        The response examples use the company's own website key and `Accept-Language: cs-CZ,de`.
+        Example prices are shown as of 2026-11-03.
+
+        - `without-expansions`: `GET /visit-types`
+        - `expand-hotel`: `GET /visit-types?expand=hotel`
+        - `expand-procedures`: `GET /visit-types?expand=procedures`
       parameters:
         - $ref: "#/components/parameters/AcceptLanguage"
         - $ref: "#/components/parameters/RequestId"
@@ -4078,7 +4083,9 @@ paths:
             type: array
             items:
               $ref: "#/components/schemas/TreatmentProcedureCode"
-          description: "Match packages whose `treatment.procedures.items` contain all listed codes. Packages with `selection: hotel_offer` never match."
+          description: >-
+            Match packages that list all requested codes across their `fixed` and
+            `from_list` groups. The filter ignores the hotel's own procedure list.
         - name: board
           in: query
           style: form
@@ -4190,22 +4197,24 @@ paths:
                             final: true
                             finalFromNights: null
                           procedures:
-                            count: 15
+                            count: 27
                             per: week
-                            selection: fixed
-                            items:
-                              - code: carbon_dioxide_bath
-                                count: 6
-                                images: []
-                              - code: peat_wrap
-                                count: 4
-                                images: []
-                              - code: classic_full_body_massage
-                                count: 3
-                                images: []
-                              - code: drinking_cure
-                                count: 14
-                                images: []
+                            groups:
+                              - selection: fixed
+                                count: 27
+                                items:
+                                  - code: carbon_dioxide_bath
+                                    count: 6
+                                    images: []
+                                  - code: peat_wrap
+                                    count: 4
+                                    images: []
+                                  - code: classic_full_body_massage
+                                    count: 3
+                                    images: []
+                                  - code: drinking_cure
+                                    count: 14
+                                    images: []
                         extras:
                           - cs-CZ: Uvítací nápoj
                             de: Begrüßungsgetränk
@@ -4549,14 +4558,16 @@ paths:
                           procedures:
                             count: 2
                             per: stay
-                            selection: from_list
-                            items:
-                              - code: classic_full_body_massage
-                                count: null
-                                images: []
-                              - code: aroma_massage
-                                count: null
-                                images: []
+                            groups:
+                              - selection: from_list
+                                count: 2
+                                items:
+                                  - code: classic_full_body_massage
+                                    count: null
+                                    images: []
+                                  - code: aroma_massage
+                                    count: null
+                                    images: []
                         extras: []
                         priceFrom:
                           CZK:
@@ -4960,22 +4971,24 @@ paths:
                             final: true
                             finalFromNights: null
                           procedures:
-                            count: 15
+                            count: 27
                             per: week
-                            selection: fixed
-                            items:
-                              - code: carbon_dioxide_bath
-                                count: 6
-                                images: []
-                              - code: peat_wrap
-                                count: 4
-                                images: []
-                              - code: classic_full_body_massage
-                                count: 3
-                                images: []
-                              - code: drinking_cure
-                                count: 14
-                                images: []
+                            groups:
+                              - selection: fixed
+                                count: 27
+                                items:
+                                  - code: carbon_dioxide_bath
+                                    count: 6
+                                    images: []
+                                  - code: peat_wrap
+                                    count: 4
+                                    images: []
+                                  - code: classic_full_body_massage
+                                    count: 3
+                                    images: []
+                                  - code: drinking_cure
+                                    count: 14
+                                    images: []
                         extras: []
                         priceFrom: null
                         promotions:
@@ -5087,8 +5100,10 @@ paths:
                           procedures:
                             count: 18
                             per: week
-                            selection: hotel_offer
-                            items: []
+                            groups:
+                              - selection: hotel_offer
+                                count: 18
+                                items: []
                         extras: []
                         priceFrom:
                           EUR:
@@ -5283,22 +5298,24 @@ paths:
                             final: true
                             finalFromNights: null
                           procedures:
-                            count: 15
+                            count: 27
                             per: week
-                            selection: fixed
-                            items:
-                              - code: carbon_dioxide_bath
-                                count: 6
-                                images: []
-                              - code: peat_wrap
-                                count: 4
-                                images: []
-                              - code: classic_full_body_massage
-                                count: 3
-                                images: []
-                              - code: drinking_cure
-                                count: 14
-                                images: []
+                            groups:
+                              - selection: fixed
+                                count: 27
+                                items:
+                                  - code: carbon_dioxide_bath
+                                    count: 6
+                                    images: []
+                                  - code: peat_wrap
+                                    count: 4
+                                    images: []
+                                  - code: classic_full_body_massage
+                                    count: 3
+                                    images: []
+                                  - code: drinking_cure
+                                    count: 14
+                                    images: []
                         extras:
                           - cs-CZ: Uvítací nápoj
                             de: Begrüßungsgetränk
@@ -5654,14 +5671,16 @@ paths:
                           procedures:
                             count: 2
                             per: stay
-                            selection: from_list
-                            items:
-                              - code: classic_full_body_massage
-                                count: null
-                                images: []
-                              - code: aroma_massage
-                                count: null
-                                images: []
+                            groups:
+                              - selection: from_list
+                                count: 2
+                                items:
+                                  - code: classic_full_body_massage
+                                    count: null
+                                    images: []
+                                  - code: aroma_massage
+                                    count: null
+                                    images: []
                         extras: []
                         priceFrom:
                           CZK:
@@ -6077,22 +6096,24 @@ paths:
                             final: true
                             finalFromNights: null
                           procedures:
-                            count: 15
+                            count: 27
                             per: week
-                            selection: fixed
-                            items:
-                              - code: carbon_dioxide_bath
-                                count: 6
-                                images: []
-                              - code: peat_wrap
-                                count: 4
-                                images: []
-                              - code: classic_full_body_massage
-                                count: 3
-                                images: []
-                              - code: drinking_cure
-                                count: 14
-                                images: []
+                            groups:
+                              - selection: fixed
+                                count: 27
+                                items:
+                                  - code: carbon_dioxide_bath
+                                    count: 6
+                                    images: []
+                                  - code: peat_wrap
+                                    count: 4
+                                    images: []
+                                  - code: classic_full_body_massage
+                                    count: 3
+                                    images: []
+                                  - code: drinking_cure
+                                    count: 14
+                                    images: []
                         extras: []
                         priceFrom: null
                         promotions:
@@ -6216,8 +6237,10 @@ paths:
                           procedures:
                             count: 18
                             per: week
-                            selection: hotel_offer
-                            items: []
+                            groups:
+                              - selection: hotel_offer
+                                count: 18
+                                items: []
                         extras: []
                         priceFrom:
                           EUR:
@@ -6423,162 +6446,164 @@ paths:
                             final: true
                             finalFromNights: null
                           procedures:
-                            count: 15
+                            count: 27
                             per: week
-                            selection: fixed
-                            items:
-                              - code: carbon_dioxide_bath
-                                count: 6
-                                images:
-                                  - url: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/carbon_dioxide_bath.jpg
-                                    width: 1280
-                                    height: 853
-                                    alt:
-                                      cs-CZ: Kysličníková koupel
-                                      de: Kohlensäurebad
-                                    variants:
-                                      w480: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/carbon_dioxide_bath-w480.webp
-                                      w960: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/carbon_dioxide_bath-w960.webp
-                                    hotelId: 6720c0a1b2c3d4e5f6a7c103
-                                  - url: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/carbon_dioxide_bath.jpg
-                                    width: 1280
-                                    height: 853
-                                    alt:
-                                      cs-CZ: Kysličníková koupel
-                                      de: Kohlensäurebad
-                                    variants:
-                                      w480: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/carbon_dioxide_bath-w480.webp
-                                      w960: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/carbon_dioxide_bath-w960.webp
-                                    hotelId: 6720c0a1b2c3d4e5f6a7c101
-                                procedure:
-                                  code: carbon_dioxide_bath
-                                  label:
-                                    cs-CZ: Kysličníková koupel
-                                    de: Kohlensäurebad
-                                  category:
-                                    code: hydrotherapy
-                                    label:
-                                      cs-CZ: Vodoléčba
-                                      de: Hydrotherapie
-                                  naturalSource: carbon_dioxide
-                                  description:
-                                    cs-CZ: Koupel v minerální vodě s oxidem uhličitým při 28–34 °C. Tradičně se používá k úpravě krevního tlaku a k odlehčení srdce.
-                                    de: Bad in kohlensäurehaltigem Mineralwasser bei 28–34 °C. Wird traditionell angewendet, um den Blutdruck zu regulieren und das Herz zu entlasten.
-                                  indications: [diabetes, cardiovascular, nervous_system, oncology_aftercare, digestion_metabolism, gynecology, prevention]
-                              - code: peat_wrap
-                                count: 4
-                                images:
-                                  - url: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/peat_wrap.jpg
-                                    width: 1280
-                                    height: 853
-                                    alt:
-                                      cs-CZ: Rašelinový zábal
-                                      de: Moorpackung
-                                    variants:
-                                      w480: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/peat_wrap-w480.webp
-                                      w960: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/peat_wrap-w960.webp
-                                    hotelId: 6720c0a1b2c3d4e5f6a7c103
-                                  - url: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/peat_wrap.jpg
-                                    width: 1280
-                                    height: 853
-                                    alt:
-                                      cs-CZ: Rašelinový zábal
-                                      de: Moorpackung
-                                    variants:
-                                      w480: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/peat_wrap-w480.webp
-                                      w960: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/peat_wrap-w960.webp
-                                    hotelId: 6720c0a1b2c3d4e5f6a7c101
-                                procedure:
-                                  code: peat_wrap
-                                  label:
-                                    cs-CZ: Rašelinový zábal
-                                    de: Moorpackung
-                                  category:
-                                    code: thermotherapy
-                                    label:
-                                      cs-CZ: Teploléčba
-                                      de: Thermotherapie
-                                  naturalSource: peat
-                                  description:
-                                    cs-CZ: Zahřátá rašelina se přikládá cíleně na jednotlivá místa těla – hluboké, dlouho trvající teplo pro klouby a záda.
-                                    de: Erwärmtes Moor wird gezielt auf einzelne Körperstellen aufgelegt – tiefe, lang anhaltende Wärme für Gelenke und Rücken.
-                                  indications: [musculoskeletal, gynecology, dermatology]
-                              - code: classic_full_body_massage
-                                count: 3
-                                images:
-                                  - url: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/classic_full_body_massage.jpg
-                                    width: 1280
-                                    height: 853
-                                    alt:
-                                      cs-CZ: Klasická celková masáž
-                                      de: Klassische Ganzkörpermassage
-                                    variants:
-                                      w480: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/classic_full_body_massage-w480.webp
-                                      w960: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/classic_full_body_massage-w960.webp
-                                    hotelId: 6720c0a1b2c3d4e5f6a7c103
-                                  - url: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/classic_full_body_massage.jpg
-                                    width: 1280
-                                    height: 853
-                                    alt:
-                                      cs-CZ: Klasická celková masáž
-                                      de: Klassische Ganzkörpermassage
-                                    variants:
-                                      w480: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/classic_full_body_massage-w480.webp
-                                      w960: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/classic_full_body_massage-w960.webp
-                                    hotelId: 6720c0a1b2c3d4e5f6a7c101
-                                procedure:
-                                  code: classic_full_body_massage
-                                  label:
-                                    cs-CZ: Klasická celková masáž
-                                    de: Klassische Ganzkörpermassage
-                                  category:
-                                    code: physiotherapy
-                                    label:
-                                      cs-CZ: Fyzioterapie
-                                      de: Physiotherapie
-                                  naturalSource: null
-                                  description:
-                                    cs-CZ: Masér zpracovává svalstvo jemnými až hloubkovými hmaty – uvolňuje napětí a povzbuzuje prokrvení.
-                                    de: Der Masseur bearbeitet die Muskulatur mit sanften bis tiefen Griffen – löst Verspannungen und regt die Durchblutung an.
-                                  indications: [prevention, musculoskeletal, diabetes, gynecology, cardiovascular, nervous_system]
-                              - code: drinking_cure
-                                count: 14
-                                images:
-                                  - url: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/drinking_cure.jpg
-                                    width: 1280
-                                    height: 853
-                                    alt:
-                                      cs-CZ: Pitná kúra
-                                      de: Trinkkur
-                                    variants:
-                                      w480: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/drinking_cure-w480.webp
-                                      w960: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/drinking_cure-w960.webp
-                                    hotelId: 6720c0a1b2c3d4e5f6a7c103
-                                  - url: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/drinking_cure.jpg
-                                    width: 1280
-                                    height: 853
-                                    alt:
-                                      cs-CZ: Pitná kúra
-                                      de: Trinkkur
-                                    variants:
-                                      w480: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/drinking_cure-w480.webp
-                                      w960: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/drinking_cure-w960.webp
-                                    hotelId: 6720c0a1b2c3d4e5f6a7c101
-                                procedure:
-                                  code: drinking_cure
-                                  label:
-                                    cs-CZ: Pitná kúra
-                                    de: Trinkkur
-                                  category:
-                                    code: other
-                                    label:
-                                      cs-CZ: Ostatní
-                                      de: Sonstiges
-                                  naturalSource: mineral_water
-                                  description:
-                                    cs-CZ: Každodenní pití malých, lékařem předepsaných dávek určitého léčivého pramene – většinou ráno před snídaní přímo u pramene. Lázeňský lékař vám určí pramen, množství a způsob pití.
-                                    de: Tägliches Trinken kleiner, ärztlich verordneter Mengen einer bestimmten Heilquelle – meist morgens vor dem Frühstück, direkt am Brunnen. Der Kurarzt legt Quelle, Menge und Trinkweise für Sie fest.
-                                  indications: [digestion_metabolism]
+                            groups:
+                              - selection: fixed
+                                count: 27
+                                items:
+                                  - code: carbon_dioxide_bath
+                                    count: 6
+                                    images:
+                                      - url: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/carbon_dioxide_bath.jpg
+                                        width: 1280
+                                        height: 853
+                                        alt:
+                                          cs-CZ: Kysličníková koupel
+                                          de: Kohlensäurebad
+                                        variants:
+                                          w480: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/carbon_dioxide_bath-w480.webp
+                                          w960: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/carbon_dioxide_bath-w960.webp
+                                        hotelId: 6720c0a1b2c3d4e5f6a7c103
+                                      - url: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/carbon_dioxide_bath.jpg
+                                        width: 1280
+                                        height: 853
+                                        alt:
+                                          cs-CZ: Kysličníková koupel
+                                          de: Kohlensäurebad
+                                        variants:
+                                          w480: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/carbon_dioxide_bath-w480.webp
+                                          w960: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/carbon_dioxide_bath-w960.webp
+                                        hotelId: 6720c0a1b2c3d4e5f6a7c101
+                                    procedure:
+                                      code: carbon_dioxide_bath
+                                      label:
+                                        cs-CZ: Kysličníková koupel
+                                        de: Kohlensäurebad
+                                      category:
+                                        code: hydrotherapy
+                                        label:
+                                          cs-CZ: Vodoléčba
+                                          de: Hydrotherapie
+                                      naturalSource: carbon_dioxide
+                                      description:
+                                        cs-CZ: Koupel v minerální vodě s oxidem uhličitým při 28–34 °C. Tradičně se používá k úpravě krevního tlaku a k odlehčení srdce.
+                                        de: Bad in kohlensäurehaltigem Mineralwasser bei 28–34 °C. Wird traditionell angewendet, um den Blutdruck zu regulieren und das Herz zu entlasten.
+                                      indications: [diabetes, cardiovascular, nervous_system, oncology_aftercare, digestion_metabolism, gynecology, prevention]
+                                  - code: peat_wrap
+                                    count: 4
+                                    images:
+                                      - url: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/peat_wrap.jpg
+                                        width: 1280
+                                        height: 853
+                                        alt:
+                                          cs-CZ: Rašelinový zábal
+                                          de: Moorpackung
+                                        variants:
+                                          w480: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/peat_wrap-w480.webp
+                                          w960: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/peat_wrap-w960.webp
+                                        hotelId: 6720c0a1b2c3d4e5f6a7c103
+                                      - url: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/peat_wrap.jpg
+                                        width: 1280
+                                        height: 853
+                                        alt:
+                                          cs-CZ: Rašelinový zábal
+                                          de: Moorpackung
+                                        variants:
+                                          w480: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/peat_wrap-w480.webp
+                                          w960: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/peat_wrap-w960.webp
+                                        hotelId: 6720c0a1b2c3d4e5f6a7c101
+                                    procedure:
+                                      code: peat_wrap
+                                      label:
+                                        cs-CZ: Rašelinový zábal
+                                        de: Moorpackung
+                                      category:
+                                        code: thermotherapy
+                                        label:
+                                          cs-CZ: Teploléčba
+                                          de: Thermotherapie
+                                      naturalSource: peat
+                                      description:
+                                        cs-CZ: Zahřátá rašelina se přikládá cíleně na jednotlivá místa těla – hluboké, dlouho trvající teplo pro klouby a záda.
+                                        de: Erwärmtes Moor wird gezielt auf einzelne Körperstellen aufgelegt – tiefe, lang anhaltende Wärme für Gelenke und Rücken.
+                                      indications: [musculoskeletal, gynecology, dermatology]
+                                  - code: classic_full_body_massage
+                                    count: 3
+                                    images:
+                                      - url: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/classic_full_body_massage.jpg
+                                        width: 1280
+                                        height: 853
+                                        alt:
+                                          cs-CZ: Klasická celková masáž
+                                          de: Klassische Ganzkörpermassage
+                                        variants:
+                                          w480: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/classic_full_body_massage-w480.webp
+                                          w960: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/classic_full_body_massage-w960.webp
+                                        hotelId: 6720c0a1b2c3d4e5f6a7c103
+                                      - url: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/classic_full_body_massage.jpg
+                                        width: 1280
+                                        height: 853
+                                        alt:
+                                          cs-CZ: Klasická celková masáž
+                                          de: Klassische Ganzkörpermassage
+                                        variants:
+                                          w480: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/classic_full_body_massage-w480.webp
+                                          w960: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/classic_full_body_massage-w960.webp
+                                        hotelId: 6720c0a1b2c3d4e5f6a7c101
+                                    procedure:
+                                      code: classic_full_body_massage
+                                      label:
+                                        cs-CZ: Klasická celková masáž
+                                        de: Klassische Ganzkörpermassage
+                                      category:
+                                        code: physiotherapy
+                                        label:
+                                          cs-CZ: Fyzioterapie
+                                          de: Physiotherapie
+                                      naturalSource: null
+                                      description:
+                                        cs-CZ: Masér zpracovává svalstvo jemnými až hloubkovými hmaty – uvolňuje napětí a povzbuzuje prokrvení.
+                                        de: Der Masseur bearbeitet die Muskulatur mit sanften bis tiefen Griffen – löst Verspannungen und regt die Durchblutung an.
+                                      indications: [prevention, musculoskeletal, diabetes, gynecology, cardiovascular, nervous_system]
+                                  - code: drinking_cure
+                                    count: 14
+                                    images:
+                                      - url: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/drinking_cure.jpg
+                                        width: 1280
+                                        height: 853
+                                        alt:
+                                          cs-CZ: Pitná kúra
+                                          de: Trinkkur
+                                        variants:
+                                          w480: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/drinking_cure-w480.webp
+                                          w960: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/drinking_cure-w960.webp
+                                        hotelId: 6720c0a1b2c3d4e5f6a7c103
+                                      - url: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/drinking_cure.jpg
+                                        width: 1280
+                                        height: 853
+                                        alt:
+                                          cs-CZ: Pitná kúra
+                                          de: Trinkkur
+                                        variants:
+                                          w480: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/drinking_cure-w480.webp
+                                          w960: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/drinking_cure-w960.webp
+                                        hotelId: 6720c0a1b2c3d4e5f6a7c101
+                                    procedure:
+                                      code: drinking_cure
+                                      label:
+                                        cs-CZ: Pitná kúra
+                                        de: Trinkkur
+                                      category:
+                                        code: other
+                                        label:
+                                          cs-CZ: Ostatní
+                                          de: Sonstiges
+                                      naturalSource: mineral_water
+                                      description:
+                                        cs-CZ: Každodenní pití malých, lékařem předepsaných dávek určitého léčivého pramene – většinou ráno před snídaní přímo u pramene. Lázeňský lékař vám určí pramen, množství a způsob pití.
+                                        de: Tägliches Trinken kleiner, ärztlich verordneter Mengen einer bestimmten Heilquelle – meist morgens vor dem Frühstück, direkt am Brunnen. Der Kurarzt legt Quelle, Menge und Trinkweise für Sie fest.
+                                      indications: [digestion_metabolism]
                         extras:
                           - cs-CZ: Uvítací nápoj
                             de: Begrüßungsgetränk
@@ -6922,84 +6947,86 @@ paths:
                           procedures:
                             count: 2
                             per: stay
-                            selection: from_list
-                            items:
-                              - code: classic_full_body_massage
-                                count: null
-                                images:
-                                  - url: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/classic_full_body_massage.jpg
-                                    width: 1280
-                                    height: 853
-                                    alt:
-                                      cs-CZ: Klasická celková masáž
-                                      de: Klassische Ganzkörpermassage
-                                    variants:
-                                      w480: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/classic_full_body_massage-w480.webp
-                                      w960: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/classic_full_body_massage-w960.webp
-                                    hotelId: 6720c0a1b2c3d4e5f6a7c103
-                                  - url: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/classic_full_body_massage.jpg
-                                    width: 1280
-                                    height: 853
-                                    alt:
-                                      cs-CZ: Klasická celková masáž
-                                      de: Klassische Ganzkörpermassage
-                                    variants:
-                                      w480: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/classic_full_body_massage-w480.webp
-                                      w960: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/classic_full_body_massage-w960.webp
-                                    hotelId: 6720c0a1b2c3d4e5f6a7c101
-                                procedure:
-                                  code: classic_full_body_massage
-                                  label:
-                                    cs-CZ: Klasická celková masáž
-                                    de: Klassische Ganzkörpermassage
-                                  category:
-                                    code: physiotherapy
-                                    label:
-                                      cs-CZ: Fyzioterapie
-                                      de: Physiotherapie
-                                  naturalSource: null
-                                  description:
-                                    cs-CZ: Masér zpracovává svalstvo jemnými až hloubkovými hmaty – uvolňuje napětí a povzbuzuje prokrvení.
-                                    de: Der Masseur bearbeitet die Muskulatur mit sanften bis tiefen Griffen – löst Verspannungen und regt die Durchblutung an.
-                                  indications: [prevention, musculoskeletal, diabetes, gynecology, cardiovascular, nervous_system]
-                              - code: aroma_massage
-                                count: null
-                                images:
-                                  - url: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/aroma_massage.jpg
-                                    width: 1280
-                                    height: 853
-                                    alt:
-                                      cs-CZ: Aromamasáž
-                                      de: Aromamassage
-                                    variants:
-                                      w480: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/aroma_massage-w480.webp
-                                      w960: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/aroma_massage-w960.webp
-                                    hotelId: 6720c0a1b2c3d4e5f6a7c103
-                                  - url: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/aroma_massage.jpg
-                                    width: 1280
-                                    height: 853
-                                    alt:
-                                      cs-CZ: Aromamasáž
-                                      de: Aromamassage
-                                    variants:
-                                      w480: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/aroma_massage-w480.webp
-                                      w960: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/aroma_massage-w960.webp
-                                    hotelId: 6720c0a1b2c3d4e5f6a7c101
-                                procedure:
-                                  code: aroma_massage
-                                  label:
-                                    cs-CZ: Aromamasáž
-                                    de: Aromamassage
-                                  category:
-                                    code: physiotherapy
-                                    label:
-                                      cs-CZ: Fyzioterapie
-                                      de: Physiotherapie
-                                  naturalSource: null
-                                  description:
-                                    cs-CZ: Jemná masáž s éterickými oleji – zaměřená méně na tlak a více na klid a uvolnění.
-                                    de: Sanfte Massage mit ätherischen Ölen – weniger auf Druck als auf Ruhe und Entspannung ausgelegt.
-                                  indications: [nervous_system]
+                            groups:
+                              - selection: from_list
+                                count: 2
+                                items:
+                                  - code: classic_full_body_massage
+                                    count: null
+                                    images:
+                                      - url: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/classic_full_body_massage.jpg
+                                        width: 1280
+                                        height: 853
+                                        alt:
+                                          cs-CZ: Klasická celková masáž
+                                          de: Klassische Ganzkörpermassage
+                                        variants:
+                                          w480: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/classic_full_body_massage-w480.webp
+                                          w960: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/classic_full_body_massage-w960.webp
+                                        hotelId: 6720c0a1b2c3d4e5f6a7c103
+                                      - url: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/classic_full_body_massage.jpg
+                                        width: 1280
+                                        height: 853
+                                        alt:
+                                          cs-CZ: Klasická celková masáž
+                                          de: Klassische Ganzkörpermassage
+                                        variants:
+                                          w480: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/classic_full_body_massage-w480.webp
+                                          w960: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/classic_full_body_massage-w960.webp
+                                        hotelId: 6720c0a1b2c3d4e5f6a7c101
+                                    procedure:
+                                      code: classic_full_body_massage
+                                      label:
+                                        cs-CZ: Klasická celková masáž
+                                        de: Klassische Ganzkörpermassage
+                                      category:
+                                        code: physiotherapy
+                                        label:
+                                          cs-CZ: Fyzioterapie
+                                          de: Physiotherapie
+                                      naturalSource: null
+                                      description:
+                                        cs-CZ: Masér zpracovává svalstvo jemnými až hloubkovými hmaty – uvolňuje napětí a povzbuzuje prokrvení.
+                                        de: Der Masseur bearbeitet die Muskulatur mit sanften bis tiefen Griffen – löst Verspannungen und regt die Durchblutung an.
+                                      indications: [prevention, musculoskeletal, diabetes, gynecology, cardiovascular, nervous_system]
+                                  - code: aroma_massage
+                                    count: null
+                                    images:
+                                      - url: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/aroma_massage.jpg
+                                        width: 1280
+                                        height: 853
+                                        alt:
+                                          cs-CZ: Aromamasáž
+                                          de: Aromamassage
+                                        variants:
+                                          w480: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/aroma_massage-w480.webp
+                                          w960: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/aroma_massage-w960.webp
+                                        hotelId: 6720c0a1b2c3d4e5f6a7c103
+                                      - url: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/aroma_massage.jpg
+                                        width: 1280
+                                        height: 853
+                                        alt:
+                                          cs-CZ: Aromamasáž
+                                          de: Aromamassage
+                                        variants:
+                                          w480: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/aroma_massage-w480.webp
+                                          w960: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/aroma_massage-w960.webp
+                                        hotelId: 6720c0a1b2c3d4e5f6a7c101
+                                    procedure:
+                                      code: aroma_massage
+                                      label:
+                                        cs-CZ: Aromamasáž
+                                        de: Aromamassage
+                                      category:
+                                        code: physiotherapy
+                                        label:
+                                          cs-CZ: Fyzioterapie
+                                          de: Physiotherapie
+                                      naturalSource: null
+                                      description:
+                                        cs-CZ: Jemná masáž s éterickými oleji – zaměřená méně na tlak a více na klid a uvolnění.
+                                        de: Sanfte Massage mit ätherischen Ölen – weniger auf Druck als auf Ruhe und Entspannung ausgelegt.
+                                      indications: [nervous_system]
                         extras: []
                         priceFrom:
                           CZK:
@@ -7403,162 +7430,164 @@ paths:
                             final: true
                             finalFromNights: null
                           procedures:
-                            count: 15
+                            count: 27
                             per: week
-                            selection: fixed
-                            items:
-                              - code: carbon_dioxide_bath
-                                count: 6
-                                images:
-                                  - url: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/carbon_dioxide_bath.jpg
-                                    width: 1280
-                                    height: 853
-                                    alt:
-                                      cs-CZ: Kysličníková koupel
-                                      de: Kohlensäurebad
-                                    variants:
-                                      w480: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/carbon_dioxide_bath-w480.webp
-                                      w960: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/carbon_dioxide_bath-w960.webp
-                                    hotelId: 6720c0a1b2c3d4e5f6a7c103
-                                  - url: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/carbon_dioxide_bath.jpg
-                                    width: 1280
-                                    height: 853
-                                    alt:
-                                      cs-CZ: Kysličníková koupel
-                                      de: Kohlensäurebad
-                                    variants:
-                                      w480: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/carbon_dioxide_bath-w480.webp
-                                      w960: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/carbon_dioxide_bath-w960.webp
-                                    hotelId: 6720c0a1b2c3d4e5f6a7c101
-                                procedure:
-                                  code: carbon_dioxide_bath
-                                  label:
-                                    cs-CZ: Kysličníková koupel
-                                    de: Kohlensäurebad
-                                  category:
-                                    code: hydrotherapy
-                                    label:
-                                      cs-CZ: Vodoléčba
-                                      de: Hydrotherapie
-                                  naturalSource: carbon_dioxide
-                                  description:
-                                    cs-CZ: Koupel v minerální vodě s oxidem uhličitým při 28–34 °C. Tradičně se používá k úpravě krevního tlaku a k odlehčení srdce.
-                                    de: Bad in kohlensäurehaltigem Mineralwasser bei 28–34 °C. Wird traditionell angewendet, um den Blutdruck zu regulieren und das Herz zu entlasten.
-                                  indications: [diabetes, cardiovascular, nervous_system, oncology_aftercare, digestion_metabolism, gynecology, prevention]
-                              - code: peat_wrap
-                                count: 4
-                                images:
-                                  - url: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/peat_wrap.jpg
-                                    width: 1280
-                                    height: 853
-                                    alt:
-                                      cs-CZ: Rašelinový zábal
-                                      de: Moorpackung
-                                    variants:
-                                      w480: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/peat_wrap-w480.webp
-                                      w960: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/peat_wrap-w960.webp
-                                    hotelId: 6720c0a1b2c3d4e5f6a7c103
-                                  - url: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/peat_wrap.jpg
-                                    width: 1280
-                                    height: 853
-                                    alt:
-                                      cs-CZ: Rašelinový zábal
-                                      de: Moorpackung
-                                    variants:
-                                      w480: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/peat_wrap-w480.webp
-                                      w960: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/peat_wrap-w960.webp
-                                    hotelId: 6720c0a1b2c3d4e5f6a7c101
-                                procedure:
-                                  code: peat_wrap
-                                  label:
-                                    cs-CZ: Rašelinový zábal
-                                    de: Moorpackung
-                                  category:
-                                    code: thermotherapy
-                                    label:
-                                      cs-CZ: Teploléčba
-                                      de: Thermotherapie
-                                  naturalSource: peat
-                                  description:
-                                    cs-CZ: Zahřátá rašelina se přikládá cíleně na jednotlivá místa těla – hluboké, dlouho trvající teplo pro klouby a záda.
-                                    de: Erwärmtes Moor wird gezielt auf einzelne Körperstellen aufgelegt – tiefe, lang anhaltende Wärme für Gelenke und Rücken.
-                                  indications: [musculoskeletal, gynecology, dermatology]
-                              - code: classic_full_body_massage
-                                count: 3
-                                images:
-                                  - url: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/classic_full_body_massage.jpg
-                                    width: 1280
-                                    height: 853
-                                    alt:
-                                      cs-CZ: Klasická celková masáž
-                                      de: Klassische Ganzkörpermassage
-                                    variants:
-                                      w480: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/classic_full_body_massage-w480.webp
-                                      w960: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/classic_full_body_massage-w960.webp
-                                    hotelId: 6720c0a1b2c3d4e5f6a7c103
-                                  - url: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/classic_full_body_massage.jpg
-                                    width: 1280
-                                    height: 853
-                                    alt:
-                                      cs-CZ: Klasická celková masáž
-                                      de: Klassische Ganzkörpermassage
-                                    variants:
-                                      w480: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/classic_full_body_massage-w480.webp
-                                      w960: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/classic_full_body_massage-w960.webp
-                                    hotelId: 6720c0a1b2c3d4e5f6a7c101
-                                procedure:
-                                  code: classic_full_body_massage
-                                  label:
-                                    cs-CZ: Klasická celková masáž
-                                    de: Klassische Ganzkörpermassage
-                                  category:
-                                    code: physiotherapy
-                                    label:
-                                      cs-CZ: Fyzioterapie
-                                      de: Physiotherapie
-                                  naturalSource: null
-                                  description:
-                                    cs-CZ: Masér zpracovává svalstvo jemnými až hloubkovými hmaty – uvolňuje napětí a povzbuzuje prokrvení.
-                                    de: Der Masseur bearbeitet die Muskulatur mit sanften bis tiefen Griffen – löst Verspannungen und regt die Durchblutung an.
-                                  indications: [prevention, musculoskeletal, diabetes, gynecology, cardiovascular, nervous_system]
-                              - code: drinking_cure
-                                count: 14
-                                images:
-                                  - url: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/drinking_cure.jpg
-                                    width: 1280
-                                    height: 853
-                                    alt:
-                                      cs-CZ: Pitná kúra
-                                      de: Trinkkur
-                                    variants:
-                                      w480: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/drinking_cure-w480.webp
-                                      w960: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/drinking_cure-w960.webp
-                                    hotelId: 6720c0a1b2c3d4e5f6a7c103
-                                  - url: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/drinking_cure.jpg
-                                    width: 1280
-                                    height: 853
-                                    alt:
-                                      cs-CZ: Pitná kúra
-                                      de: Trinkkur
-                                    variants:
-                                      w480: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/drinking_cure-w480.webp
-                                      w960: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/drinking_cure-w960.webp
-                                    hotelId: 6720c0a1b2c3d4e5f6a7c101
-                                procedure:
-                                  code: drinking_cure
-                                  label:
-                                    cs-CZ: Pitná kúra
-                                    de: Trinkkur
-                                  category:
-                                    code: other
-                                    label:
-                                      cs-CZ: Ostatní
-                                      de: Sonstiges
-                                  naturalSource: mineral_water
-                                  description:
-                                    cs-CZ: Každodenní pití malých, lékařem předepsaných dávek určitého léčivého pramene – většinou ráno před snídaní přímo u pramene. Lázeňský lékař vám určí pramen, množství a způsob pití.
-                                    de: Tägliches Trinken kleiner, ärztlich verordneter Mengen einer bestimmten Heilquelle – meist morgens vor dem Frühstück, direkt am Brunnen. Der Kurarzt legt Quelle, Menge und Trinkweise für Sie fest.
-                                  indications: [digestion_metabolism]
+                            groups:
+                              - selection: fixed
+                                count: 27
+                                items:
+                                  - code: carbon_dioxide_bath
+                                    count: 6
+                                    images:
+                                      - url: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/carbon_dioxide_bath.jpg
+                                        width: 1280
+                                        height: 853
+                                        alt:
+                                          cs-CZ: Kysličníková koupel
+                                          de: Kohlensäurebad
+                                        variants:
+                                          w480: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/carbon_dioxide_bath-w480.webp
+                                          w960: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/carbon_dioxide_bath-w960.webp
+                                        hotelId: 6720c0a1b2c3d4e5f6a7c103
+                                      - url: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/carbon_dioxide_bath.jpg
+                                        width: 1280
+                                        height: 853
+                                        alt:
+                                          cs-CZ: Kysličníková koupel
+                                          de: Kohlensäurebad
+                                        variants:
+                                          w480: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/carbon_dioxide_bath-w480.webp
+                                          w960: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/carbon_dioxide_bath-w960.webp
+                                        hotelId: 6720c0a1b2c3d4e5f6a7c101
+                                    procedure:
+                                      code: carbon_dioxide_bath
+                                      label:
+                                        cs-CZ: Kysličníková koupel
+                                        de: Kohlensäurebad
+                                      category:
+                                        code: hydrotherapy
+                                        label:
+                                          cs-CZ: Vodoléčba
+                                          de: Hydrotherapie
+                                      naturalSource: carbon_dioxide
+                                      description:
+                                        cs-CZ: Koupel v minerální vodě s oxidem uhličitým při 28–34 °C. Tradičně se používá k úpravě krevního tlaku a k odlehčení srdce.
+                                        de: Bad in kohlensäurehaltigem Mineralwasser bei 28–34 °C. Wird traditionell angewendet, um den Blutdruck zu regulieren und das Herz zu entlasten.
+                                      indications: [diabetes, cardiovascular, nervous_system, oncology_aftercare, digestion_metabolism, gynecology, prevention]
+                                  - code: peat_wrap
+                                    count: 4
+                                    images:
+                                      - url: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/peat_wrap.jpg
+                                        width: 1280
+                                        height: 853
+                                        alt:
+                                          cs-CZ: Rašelinový zábal
+                                          de: Moorpackung
+                                        variants:
+                                          w480: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/peat_wrap-w480.webp
+                                          w960: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/peat_wrap-w960.webp
+                                        hotelId: 6720c0a1b2c3d4e5f6a7c103
+                                      - url: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/peat_wrap.jpg
+                                        width: 1280
+                                        height: 853
+                                        alt:
+                                          cs-CZ: Rašelinový zábal
+                                          de: Moorpackung
+                                        variants:
+                                          w480: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/peat_wrap-w480.webp
+                                          w960: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/peat_wrap-w960.webp
+                                        hotelId: 6720c0a1b2c3d4e5f6a7c101
+                                    procedure:
+                                      code: peat_wrap
+                                      label:
+                                        cs-CZ: Rašelinový zábal
+                                        de: Moorpackung
+                                      category:
+                                        code: thermotherapy
+                                        label:
+                                          cs-CZ: Teploléčba
+                                          de: Thermotherapie
+                                      naturalSource: peat
+                                      description:
+                                        cs-CZ: Zahřátá rašelina se přikládá cíleně na jednotlivá místa těla – hluboké, dlouho trvající teplo pro klouby a záda.
+                                        de: Erwärmtes Moor wird gezielt auf einzelne Körperstellen aufgelegt – tiefe, lang anhaltende Wärme für Gelenke und Rücken.
+                                      indications: [musculoskeletal, gynecology, dermatology]
+                                  - code: classic_full_body_massage
+                                    count: 3
+                                    images:
+                                      - url: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/classic_full_body_massage.jpg
+                                        width: 1280
+                                        height: 853
+                                        alt:
+                                          cs-CZ: Klasická celková masáž
+                                          de: Klassische Ganzkörpermassage
+                                        variants:
+                                          w480: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/classic_full_body_massage-w480.webp
+                                          w960: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/classic_full_body_massage-w960.webp
+                                        hotelId: 6720c0a1b2c3d4e5f6a7c103
+                                      - url: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/classic_full_body_massage.jpg
+                                        width: 1280
+                                        height: 853
+                                        alt:
+                                          cs-CZ: Klasická celková masáž
+                                          de: Klassische Ganzkörpermassage
+                                        variants:
+                                          w480: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/classic_full_body_massage-w480.webp
+                                          w960: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/classic_full_body_massage-w960.webp
+                                        hotelId: 6720c0a1b2c3d4e5f6a7c101
+                                    procedure:
+                                      code: classic_full_body_massage
+                                      label:
+                                        cs-CZ: Klasická celková masáž
+                                        de: Klassische Ganzkörpermassage
+                                      category:
+                                        code: physiotherapy
+                                        label:
+                                          cs-CZ: Fyzioterapie
+                                          de: Physiotherapie
+                                      naturalSource: null
+                                      description:
+                                        cs-CZ: Masér zpracovává svalstvo jemnými až hloubkovými hmaty – uvolňuje napětí a povzbuzuje prokrvení.
+                                        de: Der Masseur bearbeitet die Muskulatur mit sanften bis tiefen Griffen – löst Verspannungen und regt die Durchblutung an.
+                                      indications: [prevention, musculoskeletal, diabetes, gynecology, cardiovascular, nervous_system]
+                                  - code: drinking_cure
+                                    count: 14
+                                    images:
+                                      - url: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/drinking_cure.jpg
+                                        width: 1280
+                                        height: 853
+                                        alt:
+                                          cs-CZ: Pitná kúra
+                                          de: Trinkkur
+                                        variants:
+                                          w480: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/drinking_cure-w480.webp
+                                          w960: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/drinking_cure-w960.webp
+                                        hotelId: 6720c0a1b2c3d4e5f6a7c103
+                                      - url: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/drinking_cure.jpg
+                                        width: 1280
+                                        height: 853
+                                        alt:
+                                          cs-CZ: Pitná kúra
+                                          de: Trinkkur
+                                        variants:
+                                          w480: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/drinking_cure-w480.webp
+                                          w960: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/drinking_cure-w960.webp
+                                        hotelId: 6720c0a1b2c3d4e5f6a7c101
+                                    procedure:
+                                      code: drinking_cure
+                                      label:
+                                        cs-CZ: Pitná kúra
+                                        de: Trinkkur
+                                      category:
+                                        code: other
+                                        label:
+                                          cs-CZ: Ostatní
+                                          de: Sonstiges
+                                      naturalSource: mineral_water
+                                      description:
+                                        cs-CZ: Každodenní pití malých, lékařem předepsaných dávek určitého léčivého pramene – většinou ráno před snídaní přímo u pramene. Lázeňský lékař vám určí pramen, množství a způsob pití.
+                                        de: Tägliches Trinken kleiner, ärztlich verordneter Mengen einer bestimmten Heilquelle – meist morgens vor dem Frühstück, direkt am Brunnen. Der Kurarzt legt Quelle, Menge und Trinkweise für Sie fest.
+                                      indications: [digestion_metabolism]
                         extras: []
                         priceFrom: null
                         promotions:
@@ -7670,8 +7699,10 @@ paths:
                           procedures:
                             count: 18
                             per: week
-                            selection: hotel_offer
-                            items: []
+                            groups:
+                              - selection: hotel_offer
+                                count: 18
+                                items: []
                         extras: []
                         priceFrom:
                           EUR:
@@ -7835,13 +7866,16 @@ paths:
 
         - `without-expansions`: `GET /visit-types/6720c0a1b2c3d4e5f6a7b801`
         - `expand-hotel`: the same request with `expand=hotel`
+        - `expand-procedures`: `GET /visit-types/6720c0a1b2c3d4e5f6a7b801?expand=procedures`
         - `on-request`: `GET /visit-types/6720c0a1b2c3d4e5f6a7b802`, a package booked on request, with its price
         - `expand-hotel-price-periods`: `GET /visit-types/6720c0a1b2c3d4e5f6a7b804?expand=hotel,priceFromPeriods`, a package with promotions at two sold-out hotels; indicative prices are still returned
         - `one-hotel-with-price-periods`: `GET /visit-types/6720c0a1b2c3d4e5f6a7b804?expand=priceFromPeriods&hotelId=6720c0a1b2c3d4e5f6a7c101`, with only the Hotel Pramen listing; the package's prices, periods, and promotions still cover both hotels
         - `disabled-with-price`: `GET /visit-types/6720c0a1b2c3d4e5f6a7b805`, a package switched off in SpaPortal, with its price
         - `ended-with-price-periods`: `GET /visit-types/6720c0a1b2c3d4e5f6a7b806?expand=priceFromPeriods`, an ended package with empty price-period arrays
 
-        `treatment.procedures.items[].images` contains procedure photos from the listed hotels; request `expand=procedures` for shared catalogue details. The `expand-procedures` response example uses `GET /api/v2/visit-types/6720c0a1b2c3d4e5f6a7b801?expand=procedures` with `Accept-Language: cs-CZ,de` and the same public key as the response without expansions.
+        Each procedure's photos are in `treatment.procedures.groups[].items[].images`.
+        Set `hotelId` to see only that hotel's photos. Use `expand=procedures`
+        to include the [catalogue entry](/api/objects/procedure) for each item.
       parameters:
         - $ref: "#/components/parameters/AcceptLanguage"
         - $ref: "#/components/parameters/RequestId"
@@ -7941,22 +7975,24 @@ paths:
                         final: true
                         finalFromNights: null
                       procedures:
-                        count: 15
+                        count: 27
                         per: week
-                        selection: fixed
-                        items:
-                          - code: carbon_dioxide_bath
-                            count: 6
-                            images: []
-                          - code: peat_wrap
-                            count: 4
-                            images: []
-                          - code: classic_full_body_massage
-                            count: 3
-                            images: []
-                          - code: drinking_cure
-                            count: 14
-                            images: []
+                        groups:
+                          - selection: fixed
+                            count: 27
+                            items:
+                              - code: carbon_dioxide_bath
+                                count: 6
+                                images: []
+                              - code: peat_wrap
+                                count: 4
+                                images: []
+                              - code: classic_full_body_massage
+                                count: 3
+                                images: []
+                              - code: drinking_cure
+                                count: 14
+                                images: []
                     extras:
                       - cs-CZ: Uvítací nápoj
                         de: Begrüßungsgetränk
@@ -8303,22 +8339,24 @@ paths:
                         final: true
                         finalFromNights: null
                       procedures:
-                        count: 15
+                        count: 27
                         per: week
-                        selection: fixed
-                        items:
-                          - code: carbon_dioxide_bath
-                            count: 6
-                            images: []
-                          - code: peat_wrap
-                            count: 4
-                            images: []
-                          - code: classic_full_body_massage
-                            count: 3
-                            images: []
-                          - code: drinking_cure
-                            count: 14
-                            images: []
+                        groups:
+                          - selection: fixed
+                            count: 27
+                            items:
+                              - code: carbon_dioxide_bath
+                                count: 6
+                                images: []
+                              - code: peat_wrap
+                                count: 4
+                                images: []
+                              - code: classic_full_body_massage
+                                count: 3
+                                images: []
+                              - code: drinking_cure
+                                count: 14
+                                images: []
                     extras:
                       - cs-CZ: Uvítací nápoj
                         de: Begrüßungsgetränk
@@ -8677,8 +8715,10 @@ paths:
                       procedures:
                         count: 18
                         per: week
-                        selection: hotel_offer
-                        items: []
+                        groups:
+                          - selection: hotel_offer
+                            count: 18
+                            items: []
                     extras: []
                     priceFrom:
                       EUR:
@@ -8866,22 +8906,24 @@ paths:
                         final: true
                         finalFromNights: null
                       procedures:
-                        count: 15
+                        count: 27
                         per: week
-                        selection: fixed
-                        items:
-                          - code: carbon_dioxide_bath
-                            count: 6
-                            images: []
-                          - code: peat_wrap
-                            count: 4
-                            images: []
-                          - code: classic_full_body_massage
-                            count: 3
-                            images: []
-                          - code: drinking_cure
-                            count: 14
-                            images: []
+                        groups:
+                          - selection: fixed
+                            count: 27
+                            items:
+                              - code: carbon_dioxide_bath
+                                count: 6
+                                images: []
+                              - code: peat_wrap
+                                count: 4
+                                images: []
+                              - code: classic_full_body_massage
+                                count: 3
+                                images: []
+                              - code: drinking_cure
+                                count: 14
+                                images: []
                     extras: []
                     priceFrom:
                       EUR:
@@ -10326,22 +10368,24 @@ paths:
                         final: true
                         finalFromNights: null
                       procedures:
-                        count: 15
+                        count: 27
                         per: week
-                        selection: fixed
-                        items:
-                          - code: carbon_dioxide_bath
-                            count: 6
-                            images: []
-                          - code: peat_wrap
-                            count: 4
-                            images: []
-                          - code: classic_full_body_massage
-                            count: 3
-                            images: []
-                          - code: drinking_cure
-                            count: 14
-                            images: []
+                        groups:
+                          - selection: fixed
+                            count: 27
+                            items:
+                              - code: carbon_dioxide_bath
+                                count: 6
+                                images: []
+                              - code: peat_wrap
+                                count: 4
+                                images: []
+                              - code: classic_full_body_massage
+                                count: 3
+                                images: []
+                              - code: drinking_cure
+                                count: 14
+                                images: []
                     extras: []
                     priceFrom:
                       EUR:
@@ -11376,22 +11420,24 @@ paths:
                         final: true
                         finalFromNights: null
                       procedures:
-                        count: 15
+                        count: 27
                         per: week
-                        selection: fixed
-                        items:
-                          - code: carbon_dioxide_bath
-                            count: 6
-                            images: []
-                          - code: peat_wrap
-                            count: 4
-                            images: []
-                          - code: classic_full_body_massage
-                            count: 3
-                            images: []
-                          - code: drinking_cure
-                            count: 14
-                            images: []
+                        groups:
+                          - selection: fixed
+                            count: 27
+                            items:
+                              - code: carbon_dioxide_bath
+                                count: 6
+                                images: []
+                              - code: peat_wrap
+                                count: 4
+                                images: []
+                              - code: classic_full_body_massage
+                                count: 3
+                                images: []
+                              - code: drinking_cure
+                                count: 14
+                                images: []
                     extras: []
                     priceFrom:
                       EUR:
@@ -11571,22 +11617,24 @@ paths:
                         final: true
                         finalFromNights: null
                       procedures:
-                        count: 15
+                        count: 27
                         per: week
-                        selection: fixed
-                        items:
-                          - code: carbon_dioxide_bath
-                            count: 6
-                            images: []
-                          - code: peat_wrap
-                            count: 4
-                            images: []
-                          - code: classic_full_body_massage
-                            count: 3
-                            images: []
-                          - code: drinking_cure
-                            count: 14
-                            images: []
+                        groups:
+                          - selection: fixed
+                            count: 27
+                            items:
+                              - code: carbon_dioxide_bath
+                                count: 6
+                                images: []
+                              - code: peat_wrap
+                                count: 4
+                                images: []
+                              - code: classic_full_body_massage
+                                count: 3
+                                images: []
+                              - code: drinking_cure
+                                count: 14
+                                images: []
                     extras: []
                     priceFrom: null
                     priceFromPeriods: []
@@ -11672,162 +11720,164 @@ paths:
                         final: true
                         finalFromNights: null
                       procedures:
-                        count: 15
+                        count: 27
                         per: week
-                        selection: fixed
-                        items:
-                          - code: carbon_dioxide_bath
-                            count: 6
-                            images:
-                              - url: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/carbon_dioxide_bath.jpg
-                                width: 1280
-                                height: 853
-                                alt:
-                                  cs-CZ: Kysličníková koupel
-                                  de: Kohlensäurebad
-                                variants:
-                                  w480: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/carbon_dioxide_bath-w480.webp
-                                  w960: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/carbon_dioxide_bath-w960.webp
-                                hotelId: 6720c0a1b2c3d4e5f6a7c103
-                              - url: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/carbon_dioxide_bath.jpg
-                                width: 1280
-                                height: 853
-                                alt:
-                                  cs-CZ: Kysličníková koupel
-                                  de: Kohlensäurebad
-                                variants:
-                                  w480: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/carbon_dioxide_bath-w480.webp
-                                  w960: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/carbon_dioxide_bath-w960.webp
-                                hotelId: 6720c0a1b2c3d4e5f6a7c101
-                            procedure:
-                              code: carbon_dioxide_bath
-                              label:
-                                cs-CZ: Kysličníková koupel
-                                de: Kohlensäurebad
-                              category:
-                                code: hydrotherapy
-                                label:
-                                  cs-CZ: Vodoléčba
-                                  de: Hydrotherapie
-                              naturalSource: carbon_dioxide
-                              description:
-                                cs-CZ: Koupel v minerální vodě s oxidem uhličitým při 28–34 °C. Tradičně se používá k úpravě krevního tlaku a k odlehčení srdce.
-                                de: Bad in kohlensäurehaltigem Mineralwasser bei 28–34 °C. Wird traditionell angewendet, um den Blutdruck zu regulieren und das Herz zu entlasten.
-                              indications: [diabetes, cardiovascular, nervous_system, oncology_aftercare, digestion_metabolism, gynecology, prevention]
-                          - code: peat_wrap
-                            count: 4
-                            images:
-                              - url: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/peat_wrap.jpg
-                                width: 1280
-                                height: 853
-                                alt:
-                                  cs-CZ: Rašelinový zábal
-                                  de: Moorpackung
-                                variants:
-                                  w480: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/peat_wrap-w480.webp
-                                  w960: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/peat_wrap-w960.webp
-                                hotelId: 6720c0a1b2c3d4e5f6a7c103
-                              - url: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/peat_wrap.jpg
-                                width: 1280
-                                height: 853
-                                alt:
-                                  cs-CZ: Rašelinový zábal
-                                  de: Moorpackung
-                                variants:
-                                  w480: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/peat_wrap-w480.webp
-                                  w960: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/peat_wrap-w960.webp
-                                hotelId: 6720c0a1b2c3d4e5f6a7c101
-                            procedure:
-                              code: peat_wrap
-                              label:
-                                cs-CZ: Rašelinový zábal
-                                de: Moorpackung
-                              category:
-                                code: thermotherapy
-                                label:
-                                  cs-CZ: Teploléčba
-                                  de: Thermotherapie
-                              naturalSource: peat
-                              description:
-                                cs-CZ: Zahřátá rašelina se přikládá cíleně na jednotlivá místa těla – hluboké, dlouho trvající teplo pro klouby a záda.
-                                de: Erwärmtes Moor wird gezielt auf einzelne Körperstellen aufgelegt – tiefe, lang anhaltende Wärme für Gelenke und Rücken.
-                              indications: [musculoskeletal, gynecology, dermatology]
-                          - code: classic_full_body_massage
-                            count: 3
-                            images:
-                              - url: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/classic_full_body_massage.jpg
-                                width: 1280
-                                height: 853
-                                alt:
-                                  cs-CZ: Klasická celková masáž
-                                  de: Klassische Ganzkörpermassage
-                                variants:
-                                  w480: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/classic_full_body_massage-w480.webp
-                                  w960: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/classic_full_body_massage-w960.webp
-                                hotelId: 6720c0a1b2c3d4e5f6a7c103
-                              - url: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/classic_full_body_massage.jpg
-                                width: 1280
-                                height: 853
-                                alt:
-                                  cs-CZ: Klasická celková masáž
-                                  de: Klassische Ganzkörpermassage
-                                variants:
-                                  w480: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/classic_full_body_massage-w480.webp
-                                  w960: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/classic_full_body_massage-w960.webp
-                                hotelId: 6720c0a1b2c3d4e5f6a7c101
-                            procedure:
-                              code: classic_full_body_massage
-                              label:
-                                cs-CZ: Klasická celková masáž
-                                de: Klassische Ganzkörpermassage
-                              category:
-                                code: physiotherapy
-                                label:
-                                  cs-CZ: Fyzioterapie
-                                  de: Physiotherapie
-                              naturalSource: null
-                              description:
-                                cs-CZ: Masér zpracovává svalstvo jemnými až hloubkovými hmaty – uvolňuje napětí a povzbuzuje prokrvení.
-                                de: Der Masseur bearbeitet die Muskulatur mit sanften bis tiefen Griffen – löst Verspannungen und regt die Durchblutung an.
-                              indications: [prevention, musculoskeletal, diabetes, gynecology, cardiovascular, nervous_system]
-                          - code: drinking_cure
-                            count: 14
-                            images:
-                              - url: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/drinking_cure.jpg
-                                width: 1280
-                                height: 853
-                                alt:
-                                  cs-CZ: Pitná kúra
-                                  de: Trinkkur
-                                variants:
-                                  w480: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/drinking_cure-w480.webp
-                                  w960: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/drinking_cure-w960.webp
-                                hotelId: 6720c0a1b2c3d4e5f6a7c103
-                              - url: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/drinking_cure.jpg
-                                width: 1280
-                                height: 853
-                                alt:
-                                  cs-CZ: Pitná kúra
-                                  de: Trinkkur
-                                variants:
-                                  w480: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/drinking_cure-w480.webp
-                                  w960: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/drinking_cure-w960.webp
-                                hotelId: 6720c0a1b2c3d4e5f6a7c101
-                            procedure:
-                              code: drinking_cure
-                              label:
-                                cs-CZ: Pitná kúra
-                                de: Trinkkur
-                              category:
-                                code: other
-                                label:
-                                  cs-CZ: Ostatní
-                                  de: Sonstiges
-                              naturalSource: mineral_water
-                              description:
-                                cs-CZ: Každodenní pití malých, lékařem předepsaných dávek určitého léčivého pramene – většinou ráno před snídaní přímo u pramene. Lázeňský lékař vám určí pramen, množství a způsob pití.
-                                de: Tägliches Trinken kleiner, ärztlich verordneter Mengen einer bestimmten Heilquelle – meist morgens vor dem Frühstück, direkt am Brunnen. Der Kurarzt legt Quelle, Menge und Trinkweise für Sie fest.
-                              indications: [digestion_metabolism]
+                        groups:
+                          - selection: fixed
+                            count: 27
+                            items:
+                              - code: carbon_dioxide_bath
+                                count: 6
+                                images:
+                                  - url: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/carbon_dioxide_bath.jpg
+                                    width: 1280
+                                    height: 853
+                                    alt:
+                                      cs-CZ: Kysličníková koupel
+                                      de: Kohlensäurebad
+                                    variants:
+                                      w480: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/carbon_dioxide_bath-w480.webp
+                                      w960: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/carbon_dioxide_bath-w960.webp
+                                    hotelId: 6720c0a1b2c3d4e5f6a7c103
+                                  - url: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/carbon_dioxide_bath.jpg
+                                    width: 1280
+                                    height: 853
+                                    alt:
+                                      cs-CZ: Kysličníková koupel
+                                      de: Kohlensäurebad
+                                    variants:
+                                      w480: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/carbon_dioxide_bath-w480.webp
+                                      w960: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/carbon_dioxide_bath-w960.webp
+                                    hotelId: 6720c0a1b2c3d4e5f6a7c101
+                                procedure:
+                                  code: carbon_dioxide_bath
+                                  label:
+                                    cs-CZ: Kysličníková koupel
+                                    de: Kohlensäurebad
+                                  category:
+                                    code: hydrotherapy
+                                    label:
+                                      cs-CZ: Vodoléčba
+                                      de: Hydrotherapie
+                                  naturalSource: carbon_dioxide
+                                  description:
+                                    cs-CZ: Koupel v minerální vodě s oxidem uhličitým při 28–34 °C. Tradičně se používá k úpravě krevního tlaku a k odlehčení srdce.
+                                    de: Bad in kohlensäurehaltigem Mineralwasser bei 28–34 °C. Wird traditionell angewendet, um den Blutdruck zu regulieren und das Herz zu entlasten.
+                                  indications: [diabetes, cardiovascular, nervous_system, oncology_aftercare, digestion_metabolism, gynecology, prevention]
+                              - code: peat_wrap
+                                count: 4
+                                images:
+                                  - url: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/peat_wrap.jpg
+                                    width: 1280
+                                    height: 853
+                                    alt:
+                                      cs-CZ: Rašelinový zábal
+                                      de: Moorpackung
+                                    variants:
+                                      w480: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/peat_wrap-w480.webp
+                                      w960: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/peat_wrap-w960.webp
+                                    hotelId: 6720c0a1b2c3d4e5f6a7c103
+                                  - url: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/peat_wrap.jpg
+                                    width: 1280
+                                    height: 853
+                                    alt:
+                                      cs-CZ: Rašelinový zábal
+                                      de: Moorpackung
+                                    variants:
+                                      w480: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/peat_wrap-w480.webp
+                                      w960: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/peat_wrap-w960.webp
+                                    hotelId: 6720c0a1b2c3d4e5f6a7c101
+                                procedure:
+                                  code: peat_wrap
+                                  label:
+                                    cs-CZ: Rašelinový zábal
+                                    de: Moorpackung
+                                  category:
+                                    code: thermotherapy
+                                    label:
+                                      cs-CZ: Teploléčba
+                                      de: Thermotherapie
+                                  naturalSource: peat
+                                  description:
+                                    cs-CZ: Zahřátá rašelina se přikládá cíleně na jednotlivá místa těla – hluboké, dlouho trvající teplo pro klouby a záda.
+                                    de: Erwärmtes Moor wird gezielt auf einzelne Körperstellen aufgelegt – tiefe, lang anhaltende Wärme für Gelenke und Rücken.
+                                  indications: [musculoskeletal, gynecology, dermatology]
+                              - code: classic_full_body_massage
+                                count: 3
+                                images:
+                                  - url: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/classic_full_body_massage.jpg
+                                    width: 1280
+                                    height: 853
+                                    alt:
+                                      cs-CZ: Klasická celková masáž
+                                      de: Klassische Ganzkörpermassage
+                                    variants:
+                                      w480: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/classic_full_body_massage-w480.webp
+                                      w960: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/classic_full_body_massage-w960.webp
+                                    hotelId: 6720c0a1b2c3d4e5f6a7c103
+                                  - url: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/classic_full_body_massage.jpg
+                                    width: 1280
+                                    height: 853
+                                    alt:
+                                      cs-CZ: Klasická celková masáž
+                                      de: Klassische Ganzkörpermassage
+                                    variants:
+                                      w480: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/classic_full_body_massage-w480.webp
+                                      w960: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/classic_full_body_massage-w960.webp
+                                    hotelId: 6720c0a1b2c3d4e5f6a7c101
+                                procedure:
+                                  code: classic_full_body_massage
+                                  label:
+                                    cs-CZ: Klasická celková masáž
+                                    de: Klassische Ganzkörpermassage
+                                  category:
+                                    code: physiotherapy
+                                    label:
+                                      cs-CZ: Fyzioterapie
+                                      de: Physiotherapie
+                                  naturalSource: null
+                                  description:
+                                    cs-CZ: Masér zpracovává svalstvo jemnými až hloubkovými hmaty – uvolňuje napětí a povzbuzuje prokrvení.
+                                    de: Der Masseur bearbeitet die Muskulatur mit sanften bis tiefen Griffen – löst Verspannungen und regt die Durchblutung an.
+                                  indications: [prevention, musculoskeletal, diabetes, gynecology, cardiovascular, nervous_system]
+                              - code: drinking_cure
+                                count: 14
+                                images:
+                                  - url: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/drinking_cure.jpg
+                                    width: 1280
+                                    height: 853
+                                    alt:
+                                      cs-CZ: Pitná kúra
+                                      de: Trinkkur
+                                    variants:
+                                      w480: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/drinking_cure-w480.webp
+                                      w960: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c103/drinking_cure-w960.webp
+                                    hotelId: 6720c0a1b2c3d4e5f6a7c103
+                                  - url: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/drinking_cure.jpg
+                                    width: 1280
+                                    height: 853
+                                    alt:
+                                      cs-CZ: Pitná kúra
+                                      de: Trinkkur
+                                    variants:
+                                      w480: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/drinking_cure-w480.webp
+                                      w960: https://files.example.com/procedures/6720c0a1b2c3d4e5f6a7c101/drinking_cure-w960.webp
+                                    hotelId: 6720c0a1b2c3d4e5f6a7c101
+                                procedure:
+                                  code: drinking_cure
+                                  label:
+                                    cs-CZ: Pitná kúra
+                                    de: Trinkkur
+                                  category:
+                                    code: other
+                                    label:
+                                      cs-CZ: Ostatní
+                                      de: Sonstiges
+                                  naturalSource: mineral_water
+                                  description:
+                                    cs-CZ: Každodenní pití malých, lékařem předepsaných dávek určitého léčivého pramene – většinou ráno před snídaní přímo u pramene. Lázeňský lékař vám určí pramen, množství a způsob pití.
+                                    de: Tägliches Trinken kleiner, ärztlich verordneter Mengen einer bestimmten Heilquelle – meist morgens vor dem Frühstück, direkt am Brunnen. Der Kurarzt legt Quelle, Menge und Trinkweise für Sie fest.
+                                  indications: [digestion_metabolism]
                     extras:
                       - cs-CZ: Uvítací nápoj
                         de: Begrüßungsgetränk
@@ -14036,22 +14086,24 @@ components:
             final: true
             finalFromNights: null
           procedures:
-            count: 15
+            count: 27
             per: week
-            selection: fixed
-            items:
-              - code: carbon_dioxide_bath
-                count: 6
-                images: []
-              - code: peat_wrap
-                count: 4
-                images: []
-              - code: classic_full_body_massage
-                count: 3
-                images: []
-              - code: drinking_cure
-                count: 14
-                images: []
+            groups:
+              - selection: fixed
+                count: 27
+                items:
+                  - code: carbon_dioxide_bath
+                    count: 6
+                    images: []
+                  - code: peat_wrap
+                    count: 4
+                    images: []
+                  - code: classic_full_body_massage
+                    count: 3
+                    images: []
+                  - code: drinking_cure
+                    count: 14
+                    images: []
         extras:
           - cs-CZ: Uvítací nápoj
             de: Begrüßungsgetränk
@@ -15145,28 +15197,47 @@ components:
                 type: integer
     VisitTypeProcedures:
       type: object
-      required: [ count, per, selection, items ]
+      additionalProperties: false
+      required: [ count, per, groups ]
       properties:
         count:
           type: integer
           minimum: 0
-          description: Number of included procedures per `per`. Zero means no procedure allowance.
+          description: Total number of included procedures. This is the sum of the group counts.
         per:
           type: string
           enum: [ stay, week, day ]
-          description: Unit of `count`.
+          description: Applies to the total, each group and each procedure in a fixed list.
+        groups:
+          type: array
+          maxItems: 3
+          uniqueItems: true
+          items:
+            $ref: "#/components/schemas/VisitTypeProcedureGroup"
+          description: >-
+            Up to one group of each type, in the order `fixed`, `from_list`, `hotel_offer`.
+            Empty if the package includes no procedures.
+    VisitTypeProcedureGroup:
+      type: object
+      additionalProperties: false
+      required: [ selection, count, items ]
+      properties:
         selection:
           type: string
           enum: [ hotel_offer, from_list, fixed ]
           description: >-
-            How the procedures are chosen. `hotel_offer`: from the hotel's `procedures`; `items` is
-            empty. `from_list`: the guest chooses from `items`. `fixed`: `items` are included, each
-            with its own `count`.
+            A `fixed` group includes every listed procedure. In a `from_list` group,
+            the guest or doctor chooses from the list. In a `hotel_offer` group,
+            the doctor chooses from the hotel's procedures.
+        count:
+          type: integer
+          minimum: 0
+          description: Number of procedures in this group. For `fixed`, this is the sum of the item counts.
         items:
           type: array
           items:
             $ref: "#/components/schemas/TreatmentProcedure"
-          description: Procedures in configured order. Empty for `hotel_offer`.
+          description: Included procedures for `fixed`, choices for `from_list`, and an empty array for `hotel_offer`.
       # Item counts follow the selection mode.
       not:
         anyOf:
@@ -15223,17 +15294,17 @@ components:
           type: integer
           nullable: true
           minimum: 1
-          description: Repetitions for the whole stay for fixed selections, otherwise null.
+          description: How many times the guest receives this procedure per stay, week, or day. Always `null` for `from_list`.
         images:
           type: array
           items:
             $ref: "#/components/schemas/ProcedureHotelImage"
-          description: Photos from the returned hotelListings, in listing order and then each hotel's photo order. Each image identifies its hotelId. Empty when no listed hotel has photos. The hotelId filter also narrows these photos.
+          description: Photos of this procedure from the hotels in `hotelListings`. Each image includes its `hotelId`.
         procedure:
           allOf:
             - $ref: "#/components/schemas/Procedure"
-          description: Present only with expand=procedures.
-      description: A package procedure assignment. Its count and hotel photos are separate from the shared catalogue data.
+          description: Catalogue entry for this procedure. Present only with `expand=procedures`.
+      description: A procedure in a fixed list or a list of choices.
     TreatmentProcedureCategory:
       type: object
       required: [ code, label ]
@@ -16194,7 +16265,7 @@ components:
         procedures:
           allOf:
             - $ref: "#/components/schemas/VisitTypeProcedures"
-          description: Procedure allowance and selection.
+          description: How many procedures the stay includes and how they're chosen.
       description: >-
         Examinations and procedures included in a package. See [Treatment](/api/objects/treatment).
       example:
@@ -16205,22 +16276,18 @@ components:
           final: true
           finalFromNights: null
         procedures:
-          count: 15
-          per: week
-          selection: fixed
-          items:
-            - code: carbon_dioxide_bath
-              count: 6
-              images: []
-            - code: peat_wrap
-              count: 4
-              images: []
-            - code: classic_full_body_massage
-              count: 3
-              images: []
-            - code: drinking_cure
-              count: 14
-              images: []
+          count: 18
+          per: stay
+          groups:
+            - selection: fixed
+              count: 10
+              items:
+                - code: radon_bath
+                  count: 10
+                  images: []
+            - selection: hotel_offer
+              count: 8
+              items: []
     HotelListing:
       type: object
       required:

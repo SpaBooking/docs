@@ -1,33 +1,36 @@
 ---
 title: "Treatment"
-description: "Present the examinations, the procedure allowance, and the procedure choice of a stay."
+description: "Show guests which examinations and procedures their stay includes."
 icon: "stethoscope"
 ---
 
-A package's [Treatment](/api/objects/treatment) says what the stay includes.
-A hotel's [`procedures`](/api/objects/hotel#procedures) say what the hotel can
-provide. Both contain assignments linked to the shared
-[Procedure](/api/objects/procedure), so you can join them by `code`.
-Use [expand=procedures](/api/expand#procedure-details) for catalogue text;
-see the [assignment fields](/api/objects/treatment#procedures) for hotel photos.
+The [`treatment` object](/api/objects/treatment) on a visit type tells you
+what the package includes. To see which procedures a hotel offers, use
+the [hotel's procedure list](/api/objects/hotel#procedures). Match procedures
+by `code`.
 
 ## Examinations depend on stay length
 
-An examination with a `…FromNights` threshold is included only when the stay
-reaches that length. An interim examination with `interimFromNights: 14` is
-part of a 14-night stay, but not of a 7-night stay. The interim and final
-thresholds are independent, so a stay can reach one and not the other.
+Check `treatment.exams` for the examinations the package includes. An entry
+examination takes place at the start of the stay. Interim and final
+examinations can each have a minimum stay.
+
+For example, if `interim` is `true` and `interimFromNights` is `14`, show the
+interim examination for stays of 14 nights or more. Check `final` and
+`finalFromNights` separately.
 
 ## Allowances and fixed lists
 
-The overall allowance and the item counts are independent numbers. A package
-can include 15 procedures per week and also list six carbon dioxide baths and
-four peat wraps for the whole stay. Show the allowance with its unit and the
-list with its own counts. Do not multiply item counts by the number of weeks,
-and do not expect them to add up to the allowance.
+On a package card, use `treatment.procedures.count` and `per` to show a total
+such as **18 procedures per stay**. On the detail page, use
+[`groups`](/api/objects/treatment#procedures) to show how those 18 break down
+into 10 radon baths and 8 procedures from the hotel's offer.
 
-With `selection: hotel_offer`, an empty item list does not mean that no
-treatment is included: the guest chooses from the hotel's
-[`procedures`](/api/objects/hotel#procedures), so present those as the
-choices. With `from_list`, the items are the choices, not a promise that
-every listed procedure is provided.
+- For `fixed`, show each procedure with its count.
+- For `from_list`, show how many procedures the guest or doctor can choose.
+  List the options from `items`.
+- For `hotel_offer`, show the group count even though `items` is empty.
+  The doctor selects the procedures from the hotel's offer.
+
+The same `per` applies to every count. For example, if `per` is `week` and
+a bath has `count: 2` in a fixed list, a two-week stay includes four baths.
