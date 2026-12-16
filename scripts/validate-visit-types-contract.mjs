@@ -76,7 +76,7 @@ const arrivals = [
   [{ type: 'any' }, false],
 ];
 for (const [value, valid] of arrivals) expectSchema('VisitTypeArrival', value, valid, JSON.stringify(value));
-const procedure = clone(base.treatment.procedures.items[0]);
+const procedure = clone(base.treatment.procedures.groups[0].items[0]);
 const catalogueProcedure = clone(schemas.Procedure.example);
 expectSchema('Procedure', catalogueProcedure, true, 'shared catalogue procedure');
 expectSchema('Procedure', { ...catalogueProcedure, count: 2 }, false, 'catalogue procedure has no count');
@@ -97,10 +97,27 @@ for (const [selection, count, hasItems, valid] of [
   ['hotel_offer', null, true, false],
 ]) {
   expectSchema('VisitType', changed(v => {
-    v.treatment.procedures.selection = selection;
-    v.treatment.procedures.items = hasItems ? [{ ...procedure, count }] : [];
+    v.treatment.procedures.groups = [{
+      selection,
+      count: 2,
+      items: hasItems ? [{ ...procedure, count }] : [],
+    }];
   }), valid, `procedure mode ${selection}, count ${count}, list ${hasItems}`);
 }
+expectSchema('VisitType', changed(v => {
+  v.treatment.procedures = {
+    count: 10, per: 'stay', groups: [
+      { selection: 'fixed', count: 2, items: [{ ...procedure, count: 2 }] },
+      { selection: 'hotel_offer', count: 8, items: [] },
+    ],
+  };
+}), true, 'combined procedure groups');
+expectSchema('VisitType', changed(v => {
+  v.treatment.procedures = { count: 0, per: 'stay', groups: [] };
+}), true, 'package without procedure groups');
+expectSchema('VisitType', changed(v => {
+  v.treatment.procedures.items = [];
+}), false, 'legacy procedure items removed');
 for (const exam of ['interim', 'final']) for (const [included, threshold, valid] of [
   [false, null, true], [false, 14, false], [true, null, true], [true, 14, true],
 ]) {

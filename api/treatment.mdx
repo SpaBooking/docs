@@ -20,14 +20,17 @@ thresholds are independent, so a stay can reach one and not the other.
 
 ## Allowances and fixed lists
 
-The overall allowance and the item counts are independent numbers. A package
-can include 15 procedures per week and also list six carbon dioxide baths and
-four peat wraps for the whole stay. Show the allowance with its unit and the
-list with its own counts. Do not multiply item counts by the number of weeks,
-and do not expect them to add up to the allowance.
+<Note>
+  **Draft.** The following rules apply when
+  [procedure groups](/api/objects/treatment#procedures) are released.
+</Note>
 
-With `selection: hotel_offer`, an empty item list does not mean that no
-treatment is included: the guest chooses from the hotel's
-[`procedures`](/api/objects/hotel#procedures), so present those as the
-choices. With `from_list`, the items are the choices, not a promise that
-every listed procedure is provided.
+Show the total with its unit and present each group according to its selection.
+For example, a package with `per: week` and a fixed item with `count: 2` includes
+two repetitions per week, so a two-week stay includes four. A package can also
+include two or more groups. For example, ten fixed radon baths and eight
+procedures from the hotel's offer make up an allowance of eighteen per stay.
+
+For `hotel_offer`, use the hotel's [`procedures`](/api/objects/hotel#procedures)
+to display the options. For `from_list`, use the group's `items` as options
+from which the included procedures are chosen.

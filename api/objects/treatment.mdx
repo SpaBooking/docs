@@ -20,20 +20,24 @@ examinations, and `procedures`, the included procedure allowance.
 
 ## Procedures
 
-`procedures.count` is the number of included procedures per `procedures.per`:
-`stay`, `week`, or `day`. Zero means no procedure allowance.
+<Note>
+  **Draft.** The production API does not yet return `procedures.groups`.
+  See the [changelog](/api/changelog#unreleased) for the fields it replaces.
+</Note>
 
-| `procedures.selection` | Meaning | `procedures.items` |
+`procedures.groups` contains up to one group of each selection, in the order
+`fixed`, `from_list`, `hotel_offer`. An empty array means there are no groups.
+The total `procedures.count` is the sum of the group counts. The total,
+group counts, and fixed item counts all use `procedures.per` (`stay`, `week`, or `day`).
+
+| Group `selection` | Group `count` | Group `items` |
 | --- | --- | --- |
-| `hotel_offer` | The guest chooses from the hotel's [`procedures`](/api/objects/hotel#procedures). | Empty. |
-| `from_list` | The guest chooses from the listed procedures. | The choices, each with `count: null`. |
-| `fixed` | The listed procedures are included. | The procedures with their counts. |
+| `fixed` | Sum of the item counts. | Included procedures, each with its own count. |
+| `from_list` | Number of included procedures chosen from the list. | The choices, each with `count: null`. |
+| `hotel_offer` | Number of included procedures chosen from the hotel's offer. | Empty. Use the hotel's [`procedures`](/api/objects/hotel#procedures) for the choices. |
 
-Each item is an assignment with `code`, `count`, and `images`. `count` says
-how many times the procedure is included during the whole stay. It is a positive integer for
-`fixed` and `null` otherwise. Item counts do not use `per` and need not add up
-to `count`; see
-[Allowances and fixed lists](/api/treatment#allowances-and-fixed-lists).
+Each item has `code`, `count`, and `images`. Fixed item counts are positive
+integers per package frequency. See [Allowances and fixed lists](/api/treatment#allowances-and-fixed-lists).
 
 `images` collects the procedure photos from the returned `hotelListings`, in
 listing order and then each hotel's configured photo order. Each image uses
