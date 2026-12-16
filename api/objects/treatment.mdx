@@ -1,53 +1,48 @@
 ---
 title: "Treatment"
-description: "The examinations and the procedure allowance included in a package."
+description: "Medical examinations and procedures included in a stay package."
 openapi-schema: "/api/v2/openapi.yaml Treatment"
 ---
 
-Every visit type has a `treatment` with `exams`, the included medical
-examinations, and `procedures`, the included procedure allowance.
-[Treatment behavior](/api/treatment) explains how to present them.
+Every [visit type](/api/objects/visit-type) has a `treatment` object with
+two fields, `exams` and `procedures`.
 
 ## Examinations
 
 | Field | Meaning |
 | --- | --- |
-| `exams.entry` | An entry examination at the start of the stay is included. |
-| `exams.interim` | An interim examination during the stay is included. |
-| `exams.interimFromNights` | Shortest stay, in nights, that includes the interim examination. `null` when it is included for every stay length or not included at all. |
-| `exams.final` | A final examination at the end of the stay is included. |
-| `exams.finalFromNights` | The same rule for the final examination. |
+| `exams.entry` | Whether the package includes an examination on arrival. |
+| `exams.interim` | Whether the package includes an examination during the stay. |
+| `exams.interimFromNights` | Minimum number of nights for the interim examination. |
+| `exams.final` | Whether the package includes an examination at the end of the stay. |
+| `exams.finalFromNights` | Minimum number of nights for the final examination. |
+
+Check `interim` or `final` first. If it's `true`, a `null` minimum means the
+examination is included for stays of any length. If it's `false`, the
+minimum is always `null`.
 
 ## Procedures
 
-<Note>
-  **Draft.** The production API does not yet return `procedures.groups`.
-  See the [changelog](/api/changelog#unreleased) for the fields it replaces.
-</Note>
+`procedures.count` is the sum of the group counts. `procedures.per` tells you
+whether each count is per stay (`stay`), per week (`week`), or per day (`day`).
+It also applies to [individual procedures in a fixed list](/api/treatment#allowances-and-fixed-lists).
 
-`procedures.groups` contains up to one group of each selection, in the order
-`fixed`, `from_list`, `hotel_offer`. An empty array means there are no groups.
-The total `procedures.count` is the sum of the group counts. The total,
-group counts, and fixed item counts all use `procedures.per` (`stay`, `week`, or `day`).
+`procedures.groups` contains up to three groups, one of each type, in the
+order shown below. An empty array means the package includes no procedures.
 
-| Group `selection` | Group `count` | Group `items` |
+| `selection` | `count` | `items` |
 | --- | --- | --- |
-| `fixed` | Sum of the item counts. | Included procedures, each with its own count. |
-| `from_list` | Number of included procedures chosen from the list. | The choices, each with `count: null`. |
-| `hotel_offer` | Number of included procedures chosen from the hotel's offer. | Empty. Use the hotel's [`procedures`](/api/objects/hotel#procedures) for the choices. |
+| `fixed` | Sum of the item counts. | Each included procedure and how many times the guest receives it. |
+| `from_list` | Number of procedures to choose from the list. | Available options, each with `count: null`. |
+| `hotel_offer` | Number of procedures the doctor selects. | Always empty. The options come from the [hotel's procedures](/api/objects/hotel#procedures). |
 
-Each item has `code`, `count`, and `images`. Fixed item counts are positive
-integers per package frequency. See [Allowances and fixed lists](/api/treatment#allowances-and-fixed-lists).
+Each item has a catalogue `code`, a `count`, and an array of `images`.
+Use [`expand=procedures`](/api/expand#procedure-details) to get the localized
+name and description in each item's [`procedure`](/api/objects/procedure) object.
 
-`images` collects the procedure photos from the returned `hotelListings`, in
-listing order and then each hotel's configured photo order. Each image uses
-the shared [image fields](/api/images) and adds `hotelId`. With a detail
-`hotelId` filter, only that hotel's photos remain. When none of the listed
-hotels has photos, the array is empty. To show a package for one hotel,
-select the images whose `hotelId` matches that listing.
-
-Use `expand=procedures` to add the shared
-[Procedure](/api/objects/procedure), including its localized description,
-as `procedure`. Without expansion, catalogue fields are omitted.
+Photos appear in `hotelListings` order, with each hotel's own photo order
+preserved. Each [image](/api/images) includes a `hotelId`. To show photos
+for one hotel, match that ID or request the visit type detail with
+`hotelId`. If there are no photos, `images` is empty.
 
 ## Fields

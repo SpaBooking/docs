@@ -94,11 +94,11 @@ Codes appear in this order, each at most once:
 `advent_christmas_new_year` and `families_with_children` are assigned in
 SpaPortal. The other codes are derived. `wellness` covers every package with
 `category: "wellness"`, and `treatment_stays` every package with
-`category: "health"`. `hotel_stay` covers wellness packages with an empty
-`treatment.procedures.groups` array. These packages are also in `wellness`.
-`special_offers` is present
-exactly when a current or future promotion applies to the company's own
-website key. Ended promotions, which the detail returns with
+`category: "health"`. A wellness package also belongs to `hotel_stay` if
+`treatment.procedures.groups` is empty.
+
+`special_offers` is present when a current or future promotion applies to the
+company's own website key. Ended promotions, which the detail returns with
 `expand=priceFromPeriods`, do not count.
 
 ## Board
@@ -182,13 +182,9 @@ Overlapping periods and arrival-only limits remain independent.
 
 ## Treatment
 
-<Note>
-  **Draft.** The production API does not yet return `treatment.procedures.groups`.
-  The `hotel_stay` rule above describes the same upcoming release.
-</Note>
-
-The [Treatment](/api/objects/treatment) object gives the included examinations,
-the total procedure allowance, and the groups that make up the allowance.
+Use [`treatment`](/api/objects/treatment) to show which examinations and
+procedures the package includes. A single stay can combine a fixed list,
+a choice from a list, and procedures from the hotel's offer.
 
 ## Extra services
 

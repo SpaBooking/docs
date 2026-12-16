@@ -3974,11 +3974,16 @@ paths:
         ignored. See [Visit types](/api/visit-types) for availability and stay
         rules.
 
-        The response examples are `GET /visit-types` without query parameters (`without-expansions`) and
-        the same request with `expand=hotel` (`expand-hotel`). Both use the company's own
-        website key and `Accept-Language: cs-CZ,de`. Example prices are shown as of 2026-11-03.
+        Each procedure's photos are in `treatment.procedures.groups[].items[].images`.
+        Use `expand=procedures` to include the [catalogue entry](/api/objects/procedure)
+        for each item.
 
-        `treatment.procedures.items[].images` contains procedure photos from the listed hotels; request `expand=procedures` for shared catalogue details. The `expand-procedures` response example uses `GET /api/v2/visit-types?expand=procedures` with `Accept-Language: cs-CZ,de` and the same public key as the response without expansions.
+        The response examples use the company's own website key and `Accept-Language: cs-CZ,de`.
+        Example prices are shown as of 2026-11-03.
+
+        - `without-expansions`: `GET /visit-types`
+        - `expand-hotel`: `GET /visit-types?expand=hotel`
+        - `expand-procedures`: `GET /visit-types?expand=procedures`
       parameters:
         - $ref: "#/components/parameters/AcceptLanguage"
         - $ref: "#/components/parameters/RequestId"
@@ -4078,7 +4083,9 @@ paths:
             type: array
             items:
               $ref: "#/components/schemas/TreatmentProcedureCode"
-          description: "Match packages whose fixed and choice groups together contain all listed procedure codes. The hotel offer contributes no codes to this filter."
+          description: >-
+            Match packages that list all requested codes across their `fixed` and
+            `from_list` groups. The filter ignores the hotel's own procedure list.
         - name: board
           in: query
           style: form
@@ -7859,13 +7866,16 @@ paths:
 
         - `without-expansions`: `GET /visit-types/6720c0a1b2c3d4e5f6a7b801`
         - `expand-hotel`: the same request with `expand=hotel`
+        - `expand-procedures`: `GET /visit-types/6720c0a1b2c3d4e5f6a7b801?expand=procedures`
         - `on-request`: `GET /visit-types/6720c0a1b2c3d4e5f6a7b802`, a package booked on request, with its price
         - `expand-hotel-price-periods`: `GET /visit-types/6720c0a1b2c3d4e5f6a7b804?expand=hotel,priceFromPeriods`, a package with promotions at two sold-out hotels; indicative prices are still returned
         - `one-hotel-with-price-periods`: `GET /visit-types/6720c0a1b2c3d4e5f6a7b804?expand=priceFromPeriods&hotelId=6720c0a1b2c3d4e5f6a7c101`, with only the Hotel Pramen listing; the package's prices, periods, and promotions still cover both hotels
         - `disabled-with-price`: `GET /visit-types/6720c0a1b2c3d4e5f6a7b805`, a package switched off in SpaPortal, with its price
         - `ended-with-price-periods`: `GET /visit-types/6720c0a1b2c3d4e5f6a7b806?expand=priceFromPeriods`, an ended package with empty price-period arrays
 
-        `treatment.procedures.items[].images` contains procedure photos from the listed hotels; request `expand=procedures` for shared catalogue details. The `expand-procedures` response example uses `GET /api/v2/visit-types/6720c0a1b2c3d4e5f6a7b801?expand=procedures` with `Accept-Language: cs-CZ,de` and the same public key as the response without expansions.
+        Each procedure's photos are in `treatment.procedures.groups[].items[].images`.
+        Set `hotelId` to see only that hotel's photos. Use `expand=procedures`
+        to include the [catalogue entry](/api/objects/procedure) for each item.
       parameters:
         - $ref: "#/components/parameters/AcceptLanguage"
         - $ref: "#/components/parameters/RequestId"
@@ -15193,18 +15203,20 @@ components:
         count:
           type: integer
           minimum: 0
-          description: Sum of the group counts, in the unit given by `per`.
+          description: Total number of included procedures. This is the sum of the group counts.
         per:
           type: string
           enum: [ stay, week, day ]
-          description: The unit used by the total, every group count, and every fixed item count.
+          description: Applies to the total, each group and each procedure in a fixed list.
         groups:
           type: array
           maxItems: 3
           uniqueItems: true
           items:
             $ref: "#/components/schemas/VisitTypeProcedureGroup"
-          description: Draft. At most one group of each selection, ordered fixed, from_list, hotel_offer. Empty when the package has no groups.
+          description: >-
+            Up to one group of each type, in the order `fixed`, `from_list`, `hotel_offer`.
+            Empty if the package includes no procedures.
     VisitTypeProcedureGroup:
       type: object
       additionalProperties: false
@@ -15214,18 +15226,18 @@ components:
           type: string
           enum: [ hotel_offer, from_list, fixed ]
           description: >-
-            How the procedures are chosen. `hotel_offer`: from the hotel's `procedures`; `items` is
-            empty. `from_list`: the guest chooses from `items`. `fixed`: `items` are included, each
-            with its own `count`.
+            A `fixed` group includes every listed procedure. In a `from_list` group,
+            the guest or doctor chooses from the list. In a `hotel_offer` group,
+            the doctor chooses from the hotel's procedures.
         count:
           type: integer
           minimum: 0
-          description: Included procedures per package frequency. For a fixed group, the sum of its item counts.
+          description: Number of procedures in this group. For `fixed`, this is the sum of the item counts.
         items:
           type: array
           items:
             $ref: "#/components/schemas/TreatmentProcedure"
-          description: Procedures in configured order. Empty for `hotel_offer`.
+          description: Included procedures for `fixed`, choices for `from_list`, and an empty array for `hotel_offer`.
       # Item counts follow the selection mode.
       not:
         anyOf:
@@ -15282,17 +15294,17 @@ components:
           type: integer
           nullable: true
           minimum: 1
-          description: Repetitions per package frequency for a fixed group, otherwise null.
+          description: How many times the guest receives this procedure per stay, week, or day. Always `null` for `from_list`.
         images:
           type: array
           items:
             $ref: "#/components/schemas/ProcedureHotelImage"
-          description: Photos from the returned hotelListings, in listing order and then each hotel's photo order. Each image identifies its hotelId. Empty when no listed hotel has photos. The hotelId filter also narrows these photos.
+          description: Photos of this procedure from the hotels in `hotelListings`. Each image includes its `hotelId`.
         procedure:
           allOf:
             - $ref: "#/components/schemas/Procedure"
-          description: Present only with expand=procedures.
-      description: A package procedure assignment. Its count and hotel photos are separate from the shared catalogue data.
+          description: Catalogue entry for this procedure. Present only with `expand=procedures`.
+      description: A procedure in a fixed list or a list of choices.
     TreatmentProcedureCategory:
       type: object
       required: [ code, label ]
@@ -16253,7 +16265,7 @@ components:
         procedures:
           allOf:
             - $ref: "#/components/schemas/VisitTypeProcedures"
-          description: Procedure allowance and the groups that make it up.
+          description: How many procedures the stay includes and how they're chosen.
       description: >-
         Examinations and procedures included in a package. See [Treatment](/api/objects/treatment).
       example:
@@ -16264,24 +16276,18 @@ components:
           final: true
           finalFromNights: null
         procedures:
-          count: 27
-          per: week
+          count: 18
+          per: stay
           groups:
             - selection: fixed
-              count: 27
+              count: 10
               items:
-                - code: carbon_dioxide_bath
-                  count: 6
+                - code: radon_bath
+                  count: 10
                   images: []
-                - code: peat_wrap
-                  count: 4
-                  images: []
-                - code: classic_full_body_massage
-                  count: 3
-                  images: []
-                - code: drinking_cure
-                  count: 14
-                  images: []
+            - selection: hotel_offer
+              count: 8
+              items: []
     HotelListing:
       type: object
       required:
