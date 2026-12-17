@@ -49,8 +49,6 @@ returns an empty `images` array.
 for the procedure in catalogue order. This list also appears with
 `expand=procedures` in hotel and package responses.
 
-<Note>Draft catalogue update for Jáchymov. The new procedures, classifications and radon source are pending release.</Note>
-
 ## Natural sources
 
 `naturalSource` is the natural healing source the procedure uses, or `null`
@@ -62,6 +60,9 @@ when it has none.
 | `peat` | Peat |
 | `mineral_water` | Natural mineral water |
 | `radon` | Natural radon water |
+
+Use `GET /procedures?naturalSource=radon` to find `radon_bath`.
+The thermomineral pack (`thermomineral_pack`) uses `mineral_water`.
 
 ## Procedure codes
 
