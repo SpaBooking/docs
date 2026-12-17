@@ -240,7 +240,7 @@ paths:
           in: query
           schema:
             type: string
-            enum: [carbon_dioxide, peat, mineral_water]
+            enum: [carbon_dioxide, peat, mineral_water, radon]
           description: Match the procedure's natural source code.
         - $ref: "#/components/parameters/AcceptLanguage"
         - $ref: "#/components/parameters/RequestId"
@@ -15374,7 +15374,6 @@ components:
         - group_exercise
         - group_pool_exercise
         - breathing_exercise
-        - additive_bath_with_wrap
         - manual_underwater_massage
         - soft_tissue_therapy
         - interferential_current_therapy
@@ -15391,6 +15390,10 @@ components:
         - thermomineral_pack
         - individual_pool_exercise
         - whirlpool_hand_bath
+        - brachyradium_therapy
+        - infrared_therapy
+        - pilates
+        - yoga
     TreatmentCategoryCode:
       type: string
       description: Procedure category code. See [Category codes](/api/objects/procedure#category-codes).
@@ -16130,6 +16133,7 @@ components:
         - carbon_dioxide
         - peat
         - mineral_water
+        - radon
         - null
       description: Natural healing source of the procedure, or null when it has none.
     Procedure:

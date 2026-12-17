@@ -5,6 +5,19 @@ icon: "clock-rotate-left"
 hidden: true
 ---
 
+## 2026-12-17
+
+### Jáchymov procedures
+
+- **Breaking change** — `herbal_bath` replaces `additive_bath_with_wrap`
+  in the [catalogue](/api/objects/procedure), hotel offers and visit types.
+  Update any stored references to the retired code.
+- The catalogue includes `brachyradium_therapy`, `infrared_therapy`,
+  `pilates` and `yoga`. Refresh cached Czech and German descriptions,
+  categories and indication lists.
+- Use `GET /procedures?naturalSource=radon` to find radon baths.
+  The natural source for `thermomineral_pack` is `mineral_water`.
+
 ## 2026-12-14 (v3.2.50)
 
 - Consecutive departure-limited [validity periods](/api/objects/visit-type#validity)
