@@ -47,6 +47,9 @@ for (const currency of ['CZK', 'EUR']) {
   expectSchema('Promotion', withMoney(0, currency), false, `zero face value in ${currency}`);
   expectSchema('Promotion', withMoney(100, currency === 'EUR' ? 'CZK' : 'EUR'), false, 'currency must match its key');
 }
+for (const missing of ['bookingFrom', 'bookingTo']) {
+  expectSchema('Promotion', { ...fixedOffer, bookingFrom: '2027-01-01', bookingTo: '2027-01-01', [missing]: null }, false, 'booking windows need both dates');
+}
 expectSchema('VisitType', base, true, 'canonical package');
 for (const category of ['health', 'wellness', null, 'spa']) {
   for (const payer of ['guest', 'guest_and_insurer', 'insurer', null, 'self']) {

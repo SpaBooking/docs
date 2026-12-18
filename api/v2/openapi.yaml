@@ -16413,6 +16413,12 @@ components:
       not:
         anyOf:
           - properties:
+              bookingFrom: {enum: [null]}
+              bookingTo: {type: string}
+          - properties:
+              bookingFrom: {type: string}
+              bookingTo: {enum: [null]}
+          - properties:
               type: {enum: [percentage]}
               percentage: {enum: [null]}
           - properties:
@@ -16484,12 +16490,12 @@ components:
           type: string
           format: date
           nullable: true
-          description: First eligible day to create a booking or request in Europe/Prague, inclusive. Null for no lower bound.
+          description: First eligible day to create a booking or request in Europe/Prague, inclusive. Null alongside bookingTo for an unrestricted booking date.
         bookingTo:
           type: string
           format: date
           nullable: true
-          description: Last eligible day to create a booking or request in Europe/Prague, inclusive. Null for no upper bound.
+          description: Last eligible day to create a booking or request in Europe/Prague, inclusive. Null alongside bookingFrom for an unrestricted booking date.
         appliesTo:
           type: array
           nullable: true

@@ -26,7 +26,7 @@ indicative minima and how overlapping discounts combine.
 | `percentage` | Percentage off eligible nights, or `null` for a fixed discount. |
 | `fixedAmount` | For a fixed discount, `per` is `person` or `room`. `amount` contains [Money](/api/currencies) for each offered currency. A missing currency has no offer. Percentage promotions return `null`. |
 | `from`, `to` | The first stay day and last checkout date. A `null` end is open. A percentage applies to each night that starts before `to`. A fixed amount applies once when the whole stay, including checkout, fits. |
-| `bookingFrom`, `bookingTo` | Inclusive dates for creating a booking or request in Europe/Prague. A `null` bound is open. Future offers appear in lists before their booking windows open. |
+| `bookingFrom`, `bookingTo` | Inclusive dates for creating a booking or request in Europe/Prague. Both fields are `null` for an unrestricted booking date. Future offers appear in lists before their booking windows open. |
 | `appliesTo` | Eligible hotels and room types, or `null` when every hotel selling the package is eligible. |
 
 For a promotion ending on 28 February, checkout on 28 February qualifies. The night from 28 February to 1 March is outside the stay window. The [package's permitted stays](/api/visit-types#testing-a-stay-against-its-rules) still apply.
