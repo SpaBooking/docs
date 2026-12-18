@@ -71,7 +71,7 @@ paths:
 
         `lowest_price` is a per-night price. Without `number_of_beds`, it is per guest. With `number_of_beds`, it is the total for the matching room occupancy, including for hotels priced per guest. For example, `number_of_beds=2` returns the nightly total for two guests; do not present that amount as a per-guest price.
 
-        `lowest_price.<lang>.amount_per_night` includes any active discount promotions. `original_amount_per_night` is the price before any discount — equal to `amount_per_night` when no promotion applies.
+        `lowest_price.<lang>.amount_per_night` includes eligible percentage promotions. `original_amount_per_night` is the price before any discount — equal to `amount_per_night` when no promotion applies.
 
         `stars`, `image`, and `thumbnail` can be `null`. `image`, `thumbnail`, `width`, `height`, `alt`, and `variants` describe the first image; see the [responsive image guide](/api/v1/images). Set `include_room_types=false` when you do not need nested room type data.
       parameters:
@@ -188,9 +188,9 @@ paths:
 
         `reservation_time_span` can be `DAYS` or `WEEKS`. `procedure_frequency` can be `DAY`, `WEEK`, or `VISIT`.
 
-        Each visit type can include applicable loyalty programs and hotel-level lowest prices. The visit-type `lowest_price` and each per-hotel `lowest_price` include any active discount promotions; `original_amount_per_night` is the price before any discount.
+        Each visit type can include applicable loyalty programs and hotel-level lowest prices. The visit-type `lowest_price` and each per-hotel `lowest_price` include eligible percentage promotions. `original_amount_per_night` is the price before any discount.
 
-        A `promotions` array is returned at the visit-type level and per nested hotel: the active promotions running now OR starting in the future (expired ones omitted), scoped to the caller's channel, each with its localized `name`, `percentage` and validity (`valid_from`/`valid_to`). The promotion `name` is not needed to render the strike-through price (use `lowest_price`), but lets you label a badge (e.g. "-15% Eröffnungsrabatt").
+        The `promotions` array at the visit-type level and per nested hotel lists percentage offers for the caller's channel. Use `percentage` and the stay dates (`valid_from` and `valid_to`) to label a badge. **Draft update.** A promotion appears only while its booking window is open. The `name` field carries a generic localized label. Use `GET /price` for the total with fixed discounts.
 
         `image`, `thumbnail`, `width`, `height`, `alt`, and `variants` describe the visit type's first image. See the [responsive image guide](/api/v1/images).
       parameters:
@@ -427,7 +427,7 @@ paths:
       x-mint:
         href: /api/v1/reference/get-calendar-dates
       description: |
-        Returns calendar dates with availability and price data. Per-night prices include any active discount promotions.
+        Returns calendar dates with availability and price data. Per-night prices include eligible percentage promotions.
 
         `selectable` indicates whether the user can continue the booking flow from the date. It follows the visit type's date-range and starting-day rules and requires a price for that date, but it does not require recorded capacity for the complete stay. A selectable date can therefore produce an `ON_DEMAND` booking configuration. Use the booking configuration response to distinguish a stay that can be confirmed from one that can only be requested. `price` is `null` when the date is not available or when the query is not specific enough to calculate a final price.
 
@@ -584,8 +584,13 @@ paths:
         returns `422` instead of a partial price. Coverage is required for
         per-visit price lists too: a package season must span every occupied
         night of the stay, not only its check-in date.
+        **Draft update.** Send `guest_count` for the party you will book.
+        For example, a CZK 1,000 fixed discount per guest reduces the price
+        by CZK 1,000 for one guest in a double room and CZK 2,000 for two.
+        If you omit the count, the quote assumes two guests in that room.
       parameters:
         - $ref: "#/components/parameters/AcceptLanguage"
+        - $ref: "#/components/parameters/GuestCount"
         - name: visit_type_id
           in: query
           required: true
@@ -649,7 +654,7 @@ paths:
       tags: [Pricing]
       summary: Get lowest price
       operationId: getLowestPrice
-      description: Returns the lowest per-night, per-guest price for a partial or complete search query. The price includes any active discount promotions.
+      description: Returns the lowest per-night, per-guest price for a partial or complete search query. The price includes eligible percentage promotions.
       parameters:
         - $ref: "#/components/parameters/AcceptLanguage"
         - name: visit_type_id
@@ -782,9 +787,12 @@ paths:
 
         The response can contain any matched destination, visit type, hotel, room type, price, lowest price, and availability. If the query is incomplete or ambiguous, some fields can be omitted or `availability` can be `null`.
 
-        `price.amount` and `lowest_price` include any active discount promotions; individual promotions are itemized in `price.price_breakdown.promotions`.
+        `price.amount` includes the discounts for the selected stay. See the individual amounts in `price.price_breakdown.promotions`. The nightly `lowest_price` reflects percentage discounts.
+
+        **Draft update.** Pass `guest_count` when you know the party size. This endpoint also accepts `guest` as an alias. If you send both, `guest_count` takes precedence.
       parameters:
         - $ref: "#/components/parameters/AcceptLanguage"
+        - $ref: "#/components/parameters/GuestCount"
         - name: destination_name
           in: query
           schema:
@@ -902,6 +910,17 @@ components:
       description: "See [Authentication](/api/v1/authentication) for how to obtain and send your API key."
 
   parameters:
+    GuestCount:
+      name: guest_count
+      in: query
+      schema:
+        type: integer
+        minimum: 1
+      description: >-
+        **Draft.** Number of guests in the room, matching the booking's `guests` array.
+        The maximum is the room's bed count. Omit it only for a full-occupancy quote.
+        Each guest gets one eligible fixed per-person discount. The room's base price
+        and fixed per-room discounts stay the same at lower occupancy.
     AcceptLanguage:
       name: Accept-Language
       in: header
@@ -1719,7 +1738,7 @@ components:
           type: number
           nullable: true
           description: >-
-            Lowest per-night amount, including active discount promotions.
+            Lowest per-night amount, including eligible percentage promotions.
             Whether it is per guest or for the room depends on the endpoint
             and occupancy filter; see the operation description.
         original_amount_per_night:
@@ -1772,13 +1791,20 @@ components:
       type: object
       description: >-
         A discount promotion reflected in the price breakdown. The top-level
-        `amount` already has it subtracted.
+        `amount` already has it subtracted. **Draft update.** Display the
+        applied `amount` in the quote currency for a fixed discount.
       properties:
+        id:
+          $ref: "#/components/schemas/ObjectId"
+        type:
+          type: string
+          enum: [percentage, fixed_amount]
+          description: Discount type. A legacy line without this field is a percentage.
         name:
           $ref: "#/components/schemas/LocalizedString"
         percentage:
           type: number
-          description: Discount percentage (0-100).
+          description: Discount percentage. A fixed amount uses 0 in API v1.
         amount:
           type: number
           description: Discount amount for this promotion, for the whole room, in the response currency.
@@ -1800,14 +1826,12 @@ components:
     Promotion:
       type: object
       description: >-
-        A discount promotion advertised for a visit type's price list (and per
-        hotel), listed by GET /visit-types. Includes promotions running now OR
-        starting in the future (expired ones are omitted), scoped to the caller's
-        channel. The discounted "from" price is already reflected in
-        `lowest_price` (`amount_per_night` vs `original_amount_per_night`); this
-        object adds the promotion's name, percentage and validity for a
-        label/badge. Itemized per-stay discounts (with amount/nights) remain in
-        `price_breakdown.promotions` on GET /price.
+        A percentage promotion advertised by GET /visit-types for the
+        caller's channel. Stay dates can be in the future.
+        **Draft update.** Offers appear when their booking window opens.
+        The name is a generic localized label. Use the percentage and dates
+        to describe the discount. For a complete stay including fixed
+        discounts, use `price_breakdown.promotions` on GET /price.
       properties:
         name:
           $ref: "#/components/schemas/LocalizedString"
@@ -2176,7 +2200,7 @@ components:
         promotions:
           type: array
           description: >-
-            Active current-or-future promotions for this visit type's price list,
+            Eligible percentage promotions for this visit type's price list,
             scoped to the caller's channel (empty when none apply).
           items:
             $ref: "#/components/schemas/Promotion"

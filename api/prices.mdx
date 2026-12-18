@@ -111,6 +111,8 @@ A promotion discounts each night at most once, even when more than one of its
 assignments applies.
 
 Apply percentage discounts first, on nights starting on or after `from` and before `to`. Then subtract each eligible fixed amount once per person or room for the stay. The total stops at zero. Fixed discounts require the entire stay to fit between `from` and the last checkout `to`. Ignore a fixed discount when the displayed currency is absent. Use the date of the booking or request in Europe/Prague for the inclusive booking window. Prices already include eligible promotions.
+
+The catalogue assumes the room's full standard occupancy. For example, a CZK 1,000 per-person discount reduces a double room's `perStay` total by CZK 2,000 if the base price covers the discount. A single guest in that room qualifies for CZK 1,000. A per-room discount applies once at either occupancy. Show the assumed occupancy alongside the indicative price and request a new quote when the guest count changes.
 The original amount belongs to the same selected offer before those
 promotions; it is not a separately selected cheapest undiscounted stay.
 
