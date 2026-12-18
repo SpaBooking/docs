@@ -135,13 +135,13 @@ paths:
         Get [current and upcoming promotions](/api/objects/promotion#promotion-list-entries)
         for your [channel](/api/authentication#channels-and-scope) on
         [available visit types](/api/visit-types#publication-and-availability).
-        The list uses the UTC date to decide whether a promotion has ended.
+        The list includes future booking windows. It uses the Europe/Prague date to decide whether a promotion has ended.
 
         Filter by hotel, visit type, or both. Each result still lists all hotels
         and room types it covers. Earlier start dates come first, with larger
-        discounts first when dates match. All results come in one response.
+        percentage discounts first when dates match. All results come in one response.
 
-        Find promotions for a hotel and visit type, with names in Czech and German.
+        Find promotions for a hotel and visit type, using a public key for the hotel’s channel.
 
         ```http
         GET /api/v2/promotions?hotelId=6720c0a1b2c3d4e5f6a7c101&visitTypeId=6720c0a1b2c3d4e5f6a7b801
@@ -189,12 +189,14 @@ paths:
                 data:
                   - id: 6720c0a1b2c3d4e5f6a7d399
                     visitTypeId: 6720c0a1b2c3d4e5f6a7b801
-                    name:
-                      cs-CZ: Zimní nabídka ve dvou hotelech
-                      de: Winterangebot in zwei Hotels
+                    name: Zimní nabídka ve dvou hotelech
+                    type: percentage
                     percentage: 15
+                    fixedAmount: null
                     from: "2027-01-04"
-                    to: "2027-02-28"
+                    to: "2027-03-01"
+                    bookingFrom: null
+                    bookingTo: null
                     appliesTo:
                       - hotelId: 6720c0a1b2c3d4e5f6a7c101
                         roomTypeIds:
@@ -4351,12 +4353,14 @@ paths:
                                   de: Klassische Kur
                         promotions:
                           - id: 6720c0a1b2c3d4e5f6a7d301
-                            name:
-                              cs-CZ: Podzimní sleva
-                              de: Herbstrabatt
+                            name: Podzimní sleva
+                            type: percentage
                             percentage: 10
+                            fixedAmount: null
                             from: "2026-11-01"
-                            to: "2026-12-19"
+                            to: "2026-12-20"
+                            bookingFrom: null
+                            bookingTo: null
                             appliesTo: null
                         hotelListings:
                           - hotelId: 6720c0a1b2c3d4e5f6a7c103
@@ -4993,41 +4997,49 @@ paths:
                         priceFrom: null
                         promotions:
                           - id: 6720c0a1b2c3d4e5f6a7d311
-                            name:
-                              cs-CZ: Zimní sleva
-                              de: null
+                            name: Zimní sleva
+                            type: percentage
                             percentage: 15
+                            fixedAmount: null
                             from: "2026-11-01"
-                            to: "2027-03-31"
+                            to: "2027-04-01"
+                            bookingFrom: null
+                            bookingTo: null
                             appliesTo: null
                           - id: 6720c0a1b2c3d4e5f6a7d314
-                            name:
-                              cs-CZ: Lednový týden v Bellevue
-                              de: null
+                            name: Lednový týden v Bellevue
+                            type: percentage
                             percentage: 20
+                            fixedAmount: null
                             from: "2027-01-05"
-                            to: "2027-01-15"
+                            to: "2027-01-16"
+                            bookingFrom: null
+                            bookingTo: null
                             appliesTo:
                               - hotelId: 6720c0a1b2c3d4e5f6a7c103
                                 roomTypeIds: null
                           - id: 6720c0a1b2c3d4e5f6a7d312
-                            name:
-                              cs-CZ: Superior za výhodnou cenu
-                              de: null
+                            name: Superior za výhodnou cenu
+                            type: percentage
                             percentage: 30
+                            fixedAmount: null
                             from: "2027-01-10"
-                            to: "2027-01-12"
+                            to: "2027-01-13"
+                            bookingFrom: null
+                            bookingTo: null
                             appliesTo:
                               - hotelId: 6720c0a1b2c3d4e5f6a7c101
                                 roomTypeIds:
                                   - 6720c0a1b2c3d4e5f6a7f101
                           - id: 6720c0a1b2c3d4e5f6a7d313
-                            name:
-                              cs-CZ: Lednová akce
-                              de: null
+                            name: Lednová akce
+                            type: percentage
                             percentage: 10
+                            fixedAmount: null
                             from: "2027-01-12"
-                            to: "2027-01-20"
+                            to: "2027-01-21"
+                            bookingFrom: null
+                            bookingTo: null
                             appliesTo: null
                         hotelListings:
                           - hotelId: 6720c0a1b2c3d4e5f6a7c103
@@ -5452,12 +5464,14 @@ paths:
                                   de: Klassische Kur
                         promotions:
                           - id: 6720c0a1b2c3d4e5f6a7d301
-                            name:
-                              cs-CZ: Podzimní sleva
-                              de: Herbstrabatt
+                            name: Podzimní sleva
+                            type: percentage
                             percentage: 10
+                            fixedAmount: null
                             from: "2026-11-01"
-                            to: "2026-12-19"
+                            to: "2026-12-20"
+                            bookingFrom: null
+                            bookingTo: null
                             appliesTo: null
                         hotelListings:
                           - hotelId: 6720c0a1b2c3d4e5f6a7c103
@@ -6118,41 +6132,49 @@ paths:
                         priceFrom: null
                         promotions:
                           - id: 6720c0a1b2c3d4e5f6a7d311
-                            name:
-                              cs-CZ: Zimní sleva
-                              de: null
+                            name: Zimní sleva
+                            type: percentage
                             percentage: 15
+                            fixedAmount: null
                             from: "2026-11-01"
-                            to: "2027-03-31"
+                            to: "2027-04-01"
+                            bookingFrom: null
+                            bookingTo: null
                             appliesTo: null
                           - id: 6720c0a1b2c3d4e5f6a7d314
-                            name:
-                              cs-CZ: Lednový týden v Bellevue
-                              de: null
+                            name: Lednový týden v Bellevue
+                            type: percentage
                             percentage: 20
+                            fixedAmount: null
                             from: "2027-01-05"
-                            to: "2027-01-15"
+                            to: "2027-01-16"
+                            bookingFrom: null
+                            bookingTo: null
                             appliesTo:
                               - hotelId: 6720c0a1b2c3d4e5f6a7c103
                                 roomTypeIds: null
                           - id: 6720c0a1b2c3d4e5f6a7d312
-                            name:
-                              cs-CZ: Superior za výhodnou cenu
-                              de: null
+                            name: Superior za výhodnou cenu
+                            type: percentage
                             percentage: 30
+                            fixedAmount: null
                             from: "2027-01-10"
-                            to: "2027-01-12"
+                            to: "2027-01-13"
+                            bookingFrom: null
+                            bookingTo: null
                             appliesTo:
                               - hotelId: 6720c0a1b2c3d4e5f6a7c101
                                 roomTypeIds:
                                   - 6720c0a1b2c3d4e5f6a7f101
                           - id: 6720c0a1b2c3d4e5f6a7d313
-                            name:
-                              cs-CZ: Lednová akce
-                              de: null
+                            name: Lednová akce
+                            type: percentage
                             percentage: 10
+                            fixedAmount: null
                             from: "2027-01-12"
-                            to: "2027-01-20"
+                            to: "2027-01-21"
+                            bookingFrom: null
+                            bookingTo: null
                             appliesTo: null
                         hotelListings:
                           - hotelId: 6720c0a1b2c3d4e5f6a7c103
@@ -6740,12 +6762,14 @@ paths:
                                   de: Klassische Kur
                         promotions:
                           - id: 6720c0a1b2c3d4e5f6a7d301
-                            name:
-                              cs-CZ: Podzimní sleva
-                              de: Herbstrabatt
+                            name: Podzimní sleva
+                            type: percentage
                             percentage: 10
+                            fixedAmount: null
                             from: "2026-11-01"
-                            to: "2026-12-19"
+                            to: "2026-12-20"
+                            bookingFrom: null
+                            bookingTo: null
                             appliesTo: null
                         hotelListings:
                           - hotelId: 6720c0a1b2c3d4e5f6a7c103
@@ -7592,41 +7616,49 @@ paths:
                         priceFrom: null
                         promotions:
                           - id: 6720c0a1b2c3d4e5f6a7d311
-                            name:
-                              cs-CZ: Zimní sleva
-                              de: null
+                            name: Zimní sleva
+                            type: percentage
                             percentage: 15
+                            fixedAmount: null
                             from: "2026-11-01"
-                            to: "2027-03-31"
+                            to: "2027-04-01"
+                            bookingFrom: null
+                            bookingTo: null
                             appliesTo: null
                           - id: 6720c0a1b2c3d4e5f6a7d314
-                            name:
-                              cs-CZ: Lednový týden v Bellevue
-                              de: null
+                            name: Lednový týden v Bellevue
+                            type: percentage
                             percentage: 20
+                            fixedAmount: null
                             from: "2027-01-05"
-                            to: "2027-01-15"
+                            to: "2027-01-16"
+                            bookingFrom: null
+                            bookingTo: null
                             appliesTo:
                               - hotelId: 6720c0a1b2c3d4e5f6a7c103
                                 roomTypeIds: null
                           - id: 6720c0a1b2c3d4e5f6a7d312
-                            name:
-                              cs-CZ: Superior za výhodnou cenu
-                              de: null
+                            name: Superior za výhodnou cenu
+                            type: percentage
                             percentage: 30
+                            fixedAmount: null
                             from: "2027-01-10"
-                            to: "2027-01-12"
+                            to: "2027-01-13"
+                            bookingFrom: null
+                            bookingTo: null
                             appliesTo:
                               - hotelId: 6720c0a1b2c3d4e5f6a7c101
                                 roomTypeIds:
                                   - 6720c0a1b2c3d4e5f6a7f101
                           - id: 6720c0a1b2c3d4e5f6a7d313
-                            name:
-                              cs-CZ: Lednová akce
-                              de: null
+                            name: Lednová akce
+                            type: percentage
                             percentage: 10
+                            fixedAmount: null
                             from: "2027-01-12"
-                            to: "2027-01-20"
+                            to: "2027-01-21"
+                            bookingFrom: null
+                            bookingTo: null
                             appliesTo: null
                         hotelListings:
                           - hotelId: 6720c0a1b2c3d4e5f6a7c103
@@ -8129,12 +8161,14 @@ paths:
                               de: Klassische Kur
                     promotions:
                       - id: 6720c0a1b2c3d4e5f6a7d301
-                        name:
-                          cs-CZ: Podzimní sleva
-                          de: Herbstrabatt
+                        name: Podzimní sleva
+                        type: percentage
                         percentage: 10
+                        fixedAmount: null
                         from: "2026-11-01"
-                        to: "2026-12-19"
+                        to: "2026-12-20"
+                        bookingFrom: null
+                        bookingTo: null
                         appliesTo: null
                     hotelListings:
                       - hotelId: 6720c0a1b2c3d4e5f6a7c103
@@ -8493,12 +8527,14 @@ paths:
                               de: Klassische Kur
                     promotions:
                       - id: 6720c0a1b2c3d4e5f6a7d301
-                        name:
-                          cs-CZ: Podzimní sleva
-                          de: Herbstrabatt
+                        name: Podzimní sleva
+                        type: percentage
                         percentage: 10
+                        fixedAmount: null
                         from: "2026-11-01"
-                        to: "2026-12-19"
+                        to: "2026-12-20"
+                        bookingFrom: null
+                        bookingTo: null
                         appliesTo: null
                     hotelListings:
                       - hotelId: 6720c0a1b2c3d4e5f6a7c103
@@ -9460,41 +9496,49 @@ paths:
                                 - 6720c0a1b2c3d4e5f6a7d311
                     promotions:
                       - id: 6720c0a1b2c3d4e5f6a7d311
-                        name:
-                          cs-CZ: Zimní sleva
-                          de: null
+                        name: Zimní sleva
+                        type: percentage
                         percentage: 15
+                        fixedAmount: null
                         from: "2026-11-01"
-                        to: "2027-03-31"
+                        to: "2027-04-01"
+                        bookingFrom: null
+                        bookingTo: null
                         appliesTo: null
                       - id: 6720c0a1b2c3d4e5f6a7d314
-                        name:
-                          cs-CZ: Lednový týden v Bellevue
-                          de: null
+                        name: Lednový týden v Bellevue
+                        type: percentage
                         percentage: 20
+                        fixedAmount: null
                         from: "2027-01-05"
-                        to: "2027-01-15"
+                        to: "2027-01-16"
+                        bookingFrom: null
+                        bookingTo: null
                         appliesTo:
                           - hotelId: 6720c0a1b2c3d4e5f6a7c103
                             roomTypeIds: null
                       - id: 6720c0a1b2c3d4e5f6a7d312
-                        name:
-                          cs-CZ: Superior za výhodnou cenu
-                          de: null
+                        name: Superior za výhodnou cenu
+                        type: percentage
                         percentage: 30
+                        fixedAmount: null
                         from: "2027-01-10"
-                        to: "2027-01-12"
+                        to: "2027-01-13"
+                        bookingFrom: null
+                        bookingTo: null
                         appliesTo:
                           - hotelId: 6720c0a1b2c3d4e5f6a7c101
                             roomTypeIds:
                               - 6720c0a1b2c3d4e5f6a7f101
                       - id: 6720c0a1b2c3d4e5f6a7d313
-                        name:
-                          cs-CZ: Lednová akce
-                          de: null
+                        name: Lednová akce
+                        type: percentage
                         percentage: 10
+                        fixedAmount: null
                         from: "2027-01-12"
-                        to: "2027-01-20"
+                        to: "2027-01-21"
+                        bookingFrom: null
+                        bookingTo: null
                         appliesTo: null
                     hotelListings:
                       - hotelId: 6720c0a1b2c3d4e5f6a7c103
@@ -10922,41 +10966,49 @@ paths:
                                 - 6720c0a1b2c3d4e5f6a7d311
                     promotions:
                       - id: 6720c0a1b2c3d4e5f6a7d311
-                        name:
-                          cs-CZ: Zimní sleva
-                          de: null
+                        name: Zimní sleva
+                        type: percentage
                         percentage: 15
+                        fixedAmount: null
                         from: "2026-11-01"
-                        to: "2027-03-31"
+                        to: "2027-04-01"
+                        bookingFrom: null
+                        bookingTo: null
                         appliesTo: null
                       - id: 6720c0a1b2c3d4e5f6a7d314
-                        name:
-                          cs-CZ: Lednový týden v Bellevue
-                          de: null
+                        name: Lednový týden v Bellevue
+                        type: percentage
                         percentage: 20
+                        fixedAmount: null
                         from: "2027-01-05"
-                        to: "2027-01-15"
+                        to: "2027-01-16"
+                        bookingFrom: null
+                        bookingTo: null
                         appliesTo:
                           - hotelId: 6720c0a1b2c3d4e5f6a7c103
                             roomTypeIds: null
                       - id: 6720c0a1b2c3d4e5f6a7d312
-                        name:
-                          cs-CZ: Superior za výhodnou cenu
-                          de: null
+                        name: Superior za výhodnou cenu
+                        type: percentage
                         percentage: 30
+                        fixedAmount: null
                         from: "2027-01-10"
-                        to: "2027-01-12"
+                        to: "2027-01-13"
+                        bookingFrom: null
+                        bookingTo: null
                         appliesTo:
                           - hotelId: 6720c0a1b2c3d4e5f6a7c101
                             roomTypeIds:
                               - 6720c0a1b2c3d4e5f6a7f101
                       - id: 6720c0a1b2c3d4e5f6a7d313
-                        name:
-                          cs-CZ: Lednová akce
-                          de: null
+                        name: Lednová akce
+                        type: percentage
                         percentage: 10
+                        fixedAmount: null
                         from: "2027-01-12"
-                        to: "2027-01-20"
+                        to: "2027-01-21"
+                        bookingFrom: null
+                        bookingTo: null
                         appliesTo: null
                     hotelListings:
                       - hotelId: 6720c0a1b2c3d4e5f6a7c101
@@ -11640,12 +11692,14 @@ paths:
                     priceFromPeriods: []
                     promotions:
                       - id: 6720c0a1b2c3d4e5f6a7d315
-                        name:
-                          cs-CZ: Říjnová sleva
-                          de: null
+                        name: Říjnová sleva
+                        type: percentage
                         percentage: 10
+                        fixedAmount: null
                         from: "2026-10-01"
-                        to: "2026-10-15"
+                        to: "2026-10-16"
+                        bookingFrom: null
+                        bookingTo: null
                         appliesTo: null
                     hotelListings:
                       - hotelId: 6720c0a1b2c3d4e5f6a7c101
@@ -12014,12 +12068,14 @@ paths:
                               de: Klassische Kur
                     promotions:
                       - id: 6720c0a1b2c3d4e5f6a7d301
-                        name:
-                          cs-CZ: Podzimní sleva
-                          de: Herbstrabatt
+                        name: Podzimní sleva
+                        type: percentage
                         percentage: 10
+                        fixedAmount: null
                         from: "2026-11-01"
-                        to: "2026-12-19"
+                        to: "2026-12-20"
+                        bookingFrom: null
+                        bookingTo: null
                         appliesTo: null
                     hotelListings:
                       - hotelId: 6720c0a1b2c3d4e5f6a7c103
@@ -14554,12 +14610,14 @@ components:
                   appliedPromotionIds: []
         promotions:
           - id: 6720c0a1b2c3d4e5f6a7d301
-            name:
-              cs-CZ: Podzimní sleva
-              de: Herbstrabatt
+            name: Podzimní sleva
+            type: percentage
             percentage: 10
+            fixedAmount: null
             from: "2026-11-01"
-            to: "2026-12-19"
+            to: "2026-12-20"
+            bookingFrom: null
+            bookingTo: null
             appliesTo: null
         hotelListings:
           - hotelId: 6720c0a1b2c3d4e5f6a7c103
@@ -16351,28 +16409,68 @@ components:
             every room type of the hotel.
     Promotion:
       type: object
-      required:
-        - id
-        - name
-        - percentage
-        - from
-        - to
-        - appliesTo
+      required: [id, name, type, percentage, fixedAmount, from, to, bookingFrom, bookingTo, appliesTo]
+      not:
+        anyOf:
+          - properties:
+              type: {enum: [percentage]}
+              percentage: {enum: [null]}
+          - properties:
+              type: {enum: [percentage]}
+              fixedAmount: {type: object}
+          - properties:
+              type: {enum: [fixed_amount]}
+              percentage: {type: number}
+          - properties:
+              type: {enum: [fixed_amount]}
+              fixedAmount: {enum: [null]}
       properties:
         id:
           type: string
           pattern: ^[0-9a-fA-F]{24}$
           description: Promotion id. Each promotion appears once, even when it is assigned to several channels.
         name:
-          allOf:
-            - $ref: "#/components/schemas/LocalizedString"
-          description: Localized promotion name; a missing translation is null.
+          type: string
+          description: Internal identifier for staff. Build guest labels from the discount terms and dates.
+        type:
+          type: string
+          enum: [percentage, fixed_amount]
         percentage:
           type: number
+          nullable: true
           minimum: 0
           exclusiveMinimum: true
           maximum: 100
-          description: Discount in percent, greater than 0 and at most 100.
+          description: Discount on eligible nights. Null for fixed-amount promotions.
+        fixedAmount:
+          type: object
+          nullable: true
+          additionalProperties: false
+          required: [per, amount]
+          properties:
+            per:
+              type: string
+              enum: [person, room]
+            amount:
+              type: object
+              minProperties: 1
+              additionalProperties: false
+              properties:
+                CZK:
+                  allOf:
+                    - $ref: "#/components/schemas/Money"
+                    - type: object
+                      properties:
+                        currency: {enum: [CZK]}
+                        amountMinor: {type: integer, minimum: 1}
+                EUR:
+                  allOf:
+                    - $ref: "#/components/schemas/Money"
+                    - type: object
+                      properties:
+                        currency: {enum: [EUR]}
+                        amountMinor: {type: integer, minimum: 1}
+          description: One discount per person or room per eligible stay. Missing currencies have no offer. Null for a percentage promotion.
         from:
           type: string
           format: date
@@ -16381,7 +16479,17 @@ components:
           type: string
           format: date
           nullable: true
-          description: Last discounted night, inclusive. Null when the promotion has no end.
+          description: Last permitted checkout date. The night starting on this date is outside the promotion. Null for no end.
+        bookingFrom:
+          type: string
+          format: date
+          nullable: true
+          description: First eligible day to create a booking or request in Europe/Prague, inclusive. Null for no lower bound.
+        bookingTo:
+          type: string
+          format: date
+          nullable: true
+          description: Last eligible day to create a booking or request in Europe/Prague, inclusive. Null for no upper bound.
         appliesTo:
           type: array
           nullable: true
@@ -16395,12 +16503,14 @@ components:
         A promotion that applies to your channel. See [Promotion](/api/objects/promotion).
       example:
         id: 6720c0a1b2c3d4e5f6a7d302
-        name:
-          cs-CZ: Zimní nabídka vybraných pokojů
-          de: Winterangebot für ausgewählte Zimmer
+        name: Zimní nabídka vybraných pokojů
+        type: percentage
         percentage: 15
+        fixedAmount: null
         from: "2027-01-04"
-        to: "2027-02-28"
+        to: "2027-03-01"
+        bookingFrom: null
+        bookingTo: null
         appliesTo:
           - hotelId: 6720c0a1b2c3d4e5f6a7c101
             roomTypeIds:

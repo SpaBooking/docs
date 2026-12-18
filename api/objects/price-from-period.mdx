@@ -22,6 +22,8 @@ the lowest price, and a one-night period can show a price for seven nights. When
 against the [stay rules](/api/visit-types#testing-a-stay-against-its-rules)
 and check that a room is free.
 
+A fixed amount reduces a period price only when one permitted minimum-length stay touching that period fits inside the offer dates, has continuous pricing in the displayed currency, and meets the booking window. Overlapping fixed offers combine only when the same stay qualifies for all of them.
+
 ## Which periods are returned
 
 SpaPortal keeps a period only if a permitted stay arriving today or later

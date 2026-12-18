@@ -31,6 +31,22 @@ function expectSchema(name, value, valid, label) {
 expectSchema('HotelMealService', { enabled: false, servingTime: { from: null, to: null }, serviceMethod: null, drinksIncluded: false, drinksNote: { en: null } }, true, 'unset hotel service method remains null');
 const base = doc.paths['/visit-types/{visitTypeId}'].get.responses['200'].content['application/json'].examples['without-expansions'].value;
 const changed = update => { const value = clone(base); update(value); return value; };
+const fixedOffer = { ...clone(schemas.Promotion.example), type: 'fixed_amount', percentage: null,
+  fixedAmount: { per: 'room', amount: { CZK: { amountMinor: 200000, currency: 'CZK', currencyExponent: 2 } } } };
+expectSchema('Promotion', fixedOffer, true, 'fixed offer in CZK only');
+expectSchema('Promotion', { ...fixedOffer, percentage: 10 }, false, 'fixed offer cannot also have percentage');
+expectSchema('Promotion', { ...fixedOffer, type: 'percentage' }, false, 'percentage offer needs a rate and null fixed terms');
+expectSchema('Promotion', { ...fixedOffer, fixedAmount: null }, false, 'fixed offer requires amounts');
+expectSchema('Promotion', { ...fixedOffer, fixedAmount: { per: 'person', amount: {} } }, false, 'at least one currency is required');
+for (const currency of ['CZK', 'EUR']) {
+  const withMoney = (amountMinor, code) => ({
+    ...fixedOffer,
+    fixedAmount: { per: 'person', amount: { [currency]: { amountMinor, currency: code, currencyExponent: 2 } } },
+  });
+  expectSchema('Promotion', withMoney(1, currency), true, `one minor unit in ${currency}`);
+  expectSchema('Promotion', withMoney(0, currency), false, `zero face value in ${currency}`);
+  expectSchema('Promotion', withMoney(100, currency === 'EUR' ? 'CZK' : 'EUR'), false, 'currency must match its key');
+}
 expectSchema('VisitType', base, true, 'canonical package');
 for (const category of ['health', 'wellness', null, 'spa']) {
   for (const payer of ['guest', 'guest_and_insurer', 'insurer', null, 'self']) {
@@ -201,7 +217,7 @@ function assertPricePeriods(value, hotelFiltered) {
       orderedIds(period.activePromotionIds, publicIds, 'active promotions');
       for (const id of period.activePromotionIds) {
         const promotion = promotionById.get(id);
-        assert(promotion.from <= period.from && (promotion.to === null || promotion.to >= period.to), 'active promotion covers the whole period');
+        assert(promotion.from <= period.from && (promotion.to === null || promotion.to > period.to), 'active promotion covers the whole period');
         if (hotelId) assert(appliesTo(promotion, hotelId), 'active promotion applies to listing hotel');
       }
       for (const [currency, prices] of Object.entries(period.priceFrom ?? {})) {
@@ -277,7 +293,7 @@ export function assertVisitTypeExample(value, { hotelFiltered = false, collectio
   if (value.arrival.type === 'dates') assert.deepEqual(value.arrival.dates, [...new Set(value.arrival.dates)].sort(), 'arrival date order');
   const collections = value.channelContent.collections;
   assert.deepEqual(collections, collectionOrder.filter(code => collections.includes(code)), 'collections follow the code list order');
-  const currentPromotions = value.promotions.filter(p => p.to === null || p.to >= exampleDay);
+  const currentPromotions = value.promotions.filter(p => (p.bookingTo ?? p.to) === null || (p.bookingTo ?? p.to) >= exampleDay);
   assert.equal(collections.includes('special_offers'), collectionsEnabled && currentPromotions.length > 0, 'special_offers uses only current and future promotions');
   if (!('priceFromPeriods' in value)) assert.equal(currentPromotions.length, value.promotions.length, 'ended promotions require priceFromPeriods');
   if (['ended', 'no_hotels'].includes(value.unavailableReason)) assert.equal(value.priceFrom, null, 'ended or unassigned package has no current stay price');

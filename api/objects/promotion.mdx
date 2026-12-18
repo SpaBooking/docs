@@ -1,8 +1,10 @@
 ---
 title: "Promotion"
-description: "A percentage discount on nights of a stay, and the hotels and room types it applies to."
+description: "A package discount, its currency and stay conditions, and the eligible booking window."
 openapi-schema: "/api/v2/openapi.yaml Promotion"
 ---
+
+<Note>Draft update. The fixed-amount and booking-window fields, internal name string and last-checkout date are scheduled for a coordinated release.</Note>
 
 A visit type's `promotions` lists its current and future promotions that apply
 to the channel of your [public key](/api/authentication#channels-and-scope).
@@ -19,18 +21,15 @@ indicative minima and how overlapping discounts combine.
 | Field | Meaning |
 | --- | --- |
 | `id` | Promotion id. Each promotion appears once, even when it is assigned to several channels. |
-| `name` | Localized display name; a missing translation is `null`. |
-| `percentage` | Discount in percent, greater than 0 and at most 100. |
-| `from` | First discounted night. |
-| `to` | Last discounted night, inclusive, or `null` when the promotion has no end. |
-| `appliesTo` | Hotels and room types the promotion is limited to, or `null` when it applies to every hotel selling the package. |
+| `name` | Internal name for staff. Build the guest-facing label from the terms below. |
+| `type` | `percentage` or `fixed_amount`. |
+| `percentage` | Percentage off eligible nights, or `null` for a fixed discount. |
+| `fixedAmount` | For a fixed discount, `per` is `person` or `room`. `amount` contains [Money](/api/currencies) for each offered currency. A missing currency has no offer. Percentage promotions return `null`. |
+| `from`, `to` | The first stay day and last checkout date. A `null` end is open. A percentage applies to each night that starts before `to`. A fixed amount applies once when the whole stay, including checkout, fits. |
+| `bookingFrom`, `bookingTo` | Inclusive dates for creating a booking or request in Europe/Prague. A `null` bound is open. Future offers appear in lists before their booking windows open. |
+| `appliesTo` | Eligible hotels and room types, or `null` when every hotel selling the package is eligible. |
 
-A night is identified by the date it starts on: `to: "2027-02-28"` includes
-the night of 28 February and its checkout on 1 March. These bounds describe
-discounted nights, not the package's
-[permitted stays](/api/visit-types#testing-a-stay-against-its-rules). A stay
-that overlaps the promotion only partly is discounted on the overlapping
-nights.
+For a promotion ending on 28 February, checkout on 28 February qualifies. The night from 28 February to 1 March is outside the stay window. The [package's permitted stays](/api/visit-types#testing-a-stay-against-its-rules) still apply.
 
 Each `appliesTo` entry has `hotelId` and `roomTypeIds`. `roomTypeIds: null` means
 every room type of that hotel; otherwise it lists the room type ids it applies to.
@@ -52,19 +51,20 @@ hotel that sells the visit type, with `roomTypeIds: null`.
 ## Example: selected room types of one hotel
 
 This promotion discounts two room types of one hotel by 15% on the nights
-from 4 January to 28 February 2027. Other room types and hotels are
+from 4 January through the night of 27 February 2027. Other room types and hotels are
 unaffected.
 
 ```json
 {
   "id": "6720c0a1b2c3d4e5f6a7d302",
-  "name": {
-    "cs-CZ": "Zimní nabídka vybraných pokojů",
-    "de": "Winterangebot für ausgewählte Zimmer"
-  },
+  "name": "Zimní nabídka vybraných pokojů",
+  "type": "percentage",
   "percentage": 15,
+  "fixedAmount": null,
   "from": "2027-01-04",
   "to": "2027-02-28",
+  "bookingFrom": null,
+  "bookingTo": null,
   "appliesTo": [
     {
       "hotelId": "6720c0a1b2c3d4e5f6a7c101",
@@ -74,6 +74,28 @@ unaffected.
       ]
     }
   ]
+}
+```
+
+## Fixed discount in one currency
+
+This offer deducts CZK 2,000 once per room for stays entirely within February. It is available for bookings placed on 1–5 November in Prague. A guest shopping in EUR receives the regular EUR price.
+
+```json
+{
+  "id": "6720c0a1b2c3d4e5f6a7d320",
+  "name": "Zimní akce v korunách",
+  "type": "fixed_amount",
+  "percentage": null,
+  "fixedAmount": {
+    "per": "room",
+    "amount": {"CZK": {"amountMinor": 200000, "currency": "CZK", "currencyExponent": 2}}
+  },
+  "from": "2027-02-01",
+  "to": "2027-02-28",
+  "bookingFrom": "2026-11-01",
+  "bookingTo": "2026-11-05",
+  "appliesTo": null
 }
 ```
 

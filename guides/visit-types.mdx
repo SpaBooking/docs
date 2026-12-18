@@ -131,8 +131,8 @@ explains the difference between the two lists.
 Describe each promotion with the
 [Promotion fields](/api/objects/promotion#fields-and-night-bounds):
 
-- Show the localized name and `percentage` with the discounted nights `from`
-  and `to`. A `null` `to` means no end date.
+- Build the guest label from `type`, `from` and the last checkout `to`. For a percentage, show the percentage. For a fixed amount, show the guest's currency and whether the discount applies per person or room. Omit the offer if that currency is missing. Keep `name` internal.
+- For an upcoming booking window, show the first eligible booking date. A `null` date bound is open.
 - For the chosen hotel, show promotions with `appliesTo: null` or with a
   matching `appliesTo[].hotelId`. The detail's `hotelId` parameter does not
   filter `promotions`.
@@ -142,8 +142,7 @@ Describe each promotion with the
   hotels that sell the package.
 
 With `expand=priceFromPeriods`, `promotions` also contains ended promotions.
-For a list of current offers, show only promotions whose `to` is `null` or
-not before today in Europe/Prague.
+For a list of current offers, show only promotions whose `bookingTo` (or `to` when no booking end is set) is open or on or after today in Europe/Prague.
 
 For a savings badge, calculate `100 × (1 − amount.amountMinor / original.amountMinor)` from
 the metric you display, before rounding for display, and only when

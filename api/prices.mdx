@@ -110,7 +110,7 @@ and reports 765. A promotion assigned only to another channel does not apply.
 A promotion discounts each night at most once, even when more than one of its
 assignments applies.
 
-A promotion changes only the nights from its `from` night to its `to` night.
+Apply percentage discounts first, on nights starting on or after `from` and before `to`. Then subtract each eligible fixed amount once per person or room for the stay. The total stops at zero. Fixed discounts require the entire stay to fit between `from` and the last checkout `to`. Ignore a fixed discount when the displayed currency is absent. Use the date of the booking or request in Europe/Prague for the inclusive booking window. Prices already include eligible promotions.
 The original amount belongs to the same selected offer before those
 promotions; it is not a separately selected cheapest undiscounted stay.
 
