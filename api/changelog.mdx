@@ -5,6 +5,17 @@ icon: "clock-rotate-left"
 hidden: true
 ---
 
+## Package discounts
+
+- Use [`type`](/api/objects/promotion) to distinguish `percentage` from
+  `fixed_amount`. For fixed discounts, `percentage` is `null`. Read the
+  amount for the selected currency from `fixedAmount.amount`.
+- `name` is an internal string. Do not display it to guests.
+- `to` is the last eligible checkout date. The last discounted night
+  starts the day before `to`.
+- The booking window includes both `bookingFrom` and `bookingTo` in
+  `Europe/Prague`. [Prices](/api/prices#promotions) include eligible discounts.
+
 ## 2026-12-17
 
 ### Jáchymov procedures

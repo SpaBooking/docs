@@ -128,22 +128,27 @@ package's `promotions`.
 [Promotions in a period](/api/objects/price-from-period#promotions-in-a-period)
 explains the difference between the two lists.
 
-Describe each promotion with the
-[Promotion fields](/api/objects/promotion#fields-and-night-bounds):
+Use the [promotion fields](/api/objects/promotion#fields-and-night-bounds)
+to describe the offer to guests. Keep `name` internal.
 
-- Show the localized name and `percentage` with the discounted nights `from`
-  and `to`. A `null` `to` means no end date.
-- For the chosen hotel, show promotions with `appliesTo: null` or with a
-  matching `appliesTo[].hotelId`. The detail's `hotelId` parameter does not
-  filter `promotions`.
-- Look up `roomTypeIds` in the [hotel's room catalog](/api/objects/hotel) and
-  skip ids that are not there, such as disabled room types. `null` means all
-  room types of that hotel, and `appliesTo: null` means all rooms at all
-  hotels that sell the package.
+- For a percentage discount, show `percentage`, for example “15% off”.
+- For a fixed discount, show the amount in the guest's currency and whether
+  it applies per person or per room, for example “CZK 2,000 off per room”.
+  Hide the offer if `fixedAmount.amount` omits that currency.
+- Show `from` as the first eligible night and `to` as the last checkout
+  date. A `null` value for `to` means there is no end date.
+- For the selected hotel, show offers with `appliesTo: null` or a matching
+  `appliesTo[].hotelId`. The detail's `hotelId` parameter does not filter
+  `promotions`.
+- Look up `roomTypeIds` in the [hotel's room catalog](/api/objects/hotel).
+  Skip IDs missing from the catalog. A `null` value for `roomTypeIds` covers
+  all room types at that hotel.
 
-With `expand=priceFromPeriods`, `promotions` also contains ended promotions.
-For a list of current offers, show only promotions whose `to` is `null` or
-not before today in Europe/Prague.
+With `expand=priceFromPeriods`, `promotions` also includes ended offers.
+To display current offers, compare today's date in `Europe/Prague` with
+`bookingFrom` and `bookingTo`. Both dates are inclusive. If both are
+`null`, exclude offers whose `to` is before today. List upcoming offers
+separately and show when their booking windows open.
 
 For a savings badge, calculate `100 × (1 − amount.amountMinor / original.amountMinor)` from
 the metric you display, before rounding for display, and only when
