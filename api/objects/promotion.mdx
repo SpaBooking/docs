@@ -1,45 +1,60 @@
 ---
 title: "Promotion"
-description: "A package discount, its currency and stay conditions, and the eligible booking window."
+description: "Percentage and fixed discounts, booking dates, and eligible stays."
 openapi-schema: "/api/v2/openapi.yaml Promotion"
 ---
 
-<Note>Draft update. The fixed-amount and booking-window fields, internal name string and last-checkout date are scheduled for a coordinated release.</Note>
+A promotion gives guests a percentage off eligible nights or a fixed amount
+off the entire stay. [Prices](/api/prices#promotions) already include
+eligible discounts.
 
-A visit type's `promotions` lists its current and future promotions that apply
-to the channel of your [public key](/api/authentication#channels-and-scope).
-The API returns only applicable promotions; you do not filter them by channel.
-With `expand=priceFromPeriods`, the detail also includes ended promotions, so
-you can explain past [price periods](/api/objects/price-from-period).
-
-A listed promotion does not guarantee a discounted stay: it can lie outside
-the package's permitted stays, or the discounted rooms can be sold out. [Prices](/api/prices#promotions) explains how promotions change the
-indicative minima and how overlapping discounts combine.
+A visit type's `promotions` array lists current and upcoming offers for
+[your channel](/api/authentication#channels-and-scope), ordered by `from`,
+then `id`. With `expand=priceFromPeriods`, the visit type detail also
+includes expired offers so you can match them to [price periods](/api/objects/price-from-period).
 
 ## Fields and night bounds
 
 | Field | Meaning |
 | --- | --- |
-| `id` | Promotion id. Each promotion appears once, even when it is assigned to several channels. |
-| `name` | Internal name for staff. Build the guest-facing label from the terms below. |
+| `id` | Unique promotion ID. A promotion appears once even if it applies to several channels. |
+| `name` | Internal name for staff. Do not display it to guests. |
 | `type` | `percentage` or `fixed_amount`. |
-| `percentage` | Percentage off eligible nights, or `null` for a fixed discount. |
-| `fixedAmount` | For a fixed discount, `per` is `person` or `room`. `amount` contains [Money](/api/currencies) for each offered currency. A missing currency has no offer. Percentage promotions return `null`. |
-| `from`, `to` | The first stay day and last checkout date. A `null` end is open. A percentage applies to each night that starts before `to`. A fixed amount applies once when the whole stay, including checkout, fits. |
-| `bookingFrom`, `bookingTo` | Inclusive dates for creating a booking or request in Europe/Prague. Both fields are `null` for an unrestricted booking date. Future offers appear in lists before their booking windows open. |
-| `appliesTo` | Eligible hotels and room types, or `null` when every hotel selling the package is eligible. |
+| `percentage` | Percentage off each eligible night, or `null` for a fixed discount. |
+| `fixedAmount` | Fixed discount per stay, or `null` for a percentage discount. `per` is `person` or `room`. `amount` maps each eligible currency to a [Money](/api/currencies) object. |
+| `from` | First night eligible for the discount. |
+| `to` | Last eligible checkout date, or `null` if there is no end date. |
+| `bookingFrom`, `bookingTo` | First and last dates on which a guest can make a booking or request. Both are `null` if there is no booking window. |
+| `appliesTo` | Eligible hotels and room types. In a visit type, `null` covers all room types at every hotel that sells the package. |
 
-For a promotion ending on 28 February, checkout on 28 February qualifies. The night from 28 February to 1 March is outside the stay window. The [package's permitted stays](/api/visit-types#testing-a-stay-against-its-rules) still apply.
+### Stay dates
 
-Each `appliesTo` entry has `hotelId` and `roomTypeIds`. `roomTypeIds: null` means
-every room type of that hotel; otherwise it lists the room type ids it applies to.
-Entries reference only hotels that sell the package, and a detail request with
-`hotelId` does not narrow them. `roomTypeIds` can contain a disabled room
-type. It is not offered for new bookings, is missing from the hotel's room
-catalog, and does not count in price periods. Skip ids that you cannot find in
-the catalog.
+A percentage discount applies to nights starting on or after `from` and
+before `to`. A fixed discount requires the entire stay to fall within these
+dates. Guests can check out on `to`.
 
-Embedded promotions are ordered by `from`, then `id`.
+For example, if `to` is 28 February, the last discounted night runs from
+27 to 28 February. A guest who checks out on 1 March can still receive a
+percentage discount on earlier nights but cannot receive the fixed discount.
+
+### Booking dates
+
+The booking window includes both dates in `Europe/Prague`. SpaPortal uses
+the date the guest makes the booking or request. Existing bookings keep
+their discount when the window closes.
+
+Upcoming offers can appear before `bookingFrom`. An offer ends after
+`bookingTo` if it has a booking window, or after `to` otherwise.
+Check the [stay rules](/api/visit-types#testing-a-stay-against-its-rules)
+and room availability before offering a stay.
+
+### Hotels and room types
+
+Each `appliesTo` entry contains a `hotelId` and a list of `roomTypeIds`.
+A `null` list covers all room types at that hotel. Skip IDs you cannot
+find in the hotel's room catalog, such as disabled room types.
+
+The `hotelId` filter on the visit type detail does not narrow `appliesTo`.
 
 ## Promotion list entries
 
@@ -48,11 +63,10 @@ includes `visitTypeId`, the ID of the visit type it belongs to. In this list,
 `appliesTo` is always an array. A promotion for all hotels lists each active
 hotel that sells the visit type, with `roomTypeIds: null`.
 
-## Example: selected room types of one hotel
+## Percentage discount for selected rooms
 
-This promotion discounts two room types of one hotel by 15% on the nights
-from 4 January through the night of 27 February 2027. Other room types and hotels are
-unaffected.
+Guests save 15% on two room types at one hotel for nights from 4 January
+through 28 February 2027. The last eligible checkout is 1 March 2027.
 
 ```json
 {
@@ -62,7 +76,7 @@ unaffected.
   "percentage": 15,
   "fixedAmount": null,
   "from": "2027-01-04",
-  "to": "2027-02-28",
+  "to": "2027-03-01",
   "bookingFrom": null,
   "bookingTo": null,
   "appliesTo": [
@@ -79,7 +93,9 @@ unaffected.
 
 ## Fixed discount in one currency
 
-This offer deducts CZK 2,000 once per room for stays entirely within February. It is available for bookings placed on 1–5 November in Prague. A guest shopping in EUR receives the regular EUR price.
+Guests who book from 1 to 5 November 2026 (Prague time) save CZK 2,000
+per room if they check in on or after 1 February 2027 and check out by
+28 February 2027. The discount does not apply to prices in EUR.
 
 ```json
 {
@@ -89,7 +105,13 @@ This offer deducts CZK 2,000 once per room for stays entirely within February. I
   "percentage": null,
   "fixedAmount": {
     "per": "room",
-    "amount": {"CZK": {"amountMinor": 200000, "currency": "CZK", "currencyExponent": 2}}
+    "amount": {
+      "CZK": {
+        "amountMinor": 200000,
+        "currency": "CZK",
+        "currencyExponent": 2
+      }
+    }
   },
   "from": "2027-02-01",
   "to": "2027-02-28",

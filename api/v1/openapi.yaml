@@ -71,7 +71,7 @@ paths:
 
         `lowest_price` is a per-night price. Without `number_of_beds`, it is per guest. With `number_of_beds`, it is the total for the matching room occupancy, including for hotels priced per guest. For example, `number_of_beds=2` returns the nightly total for two guests; do not present that amount as a per-guest price.
 
-        `lowest_price.<lang>.amount_per_night` includes eligible percentage promotions. `original_amount_per_night` is the price before any discount — equal to `amount_per_night` when no promotion applies.
+        `lowest_price.<lang>.amount_per_night` includes applicable percentage discounts. `original_amount_per_night` is the price before any discount — equal to `amount_per_night` when no promotion applies.
 
         `stars`, `image`, and `thumbnail` can be `null`. `image`, `thumbnail`, `width`, `height`, `alt`, and `variants` describe the first image; see the [responsive image guide](/api/v1/images). Set `include_room_types=false` when you do not need nested room type data.
       parameters:
@@ -188,9 +188,9 @@ paths:
 
         `reservation_time_span` can be `DAYS` or `WEEKS`. `procedure_frequency` can be `DAY`, `WEEK`, or `VISIT`.
 
-        Each visit type can include applicable loyalty programs and hotel-level lowest prices. The visit-type `lowest_price` and each per-hotel `lowest_price` include eligible percentage promotions. `original_amount_per_night` is the price before any discount.
+        Each visit type can include applicable loyalty programs and hotel-level lowest prices. The visit-type `lowest_price` and each per-hotel `lowest_price` include applicable percentage discounts. `original_amount_per_night` is the price before any discount.
 
-        The `promotions` array at the visit-type level and per nested hotel lists percentage offers for the caller's channel. Use `percentage` and the stay dates (`valid_from` and `valid_to`) to label a badge. **Draft update.** A promotion appears only while its booking window is open. The `name` field carries a generic localized label. Use `GET /price` for the total with fixed discounts.
+        Each visit type and hotel lists percentage discounts for your channel in `promotions`. The list includes future stays if guests can book them today. Use `percentage`, `valid_from` and `valid_to` to describe the discount. The `name` field contains a generic label in each language. For a total that includes fixed discounts, use `GET /price`.
 
         `image`, `thumbnail`, `width`, `height`, `alt`, and `variants` describe the visit type's first image. See the [responsive image guide](/api/v1/images).
       parameters:
@@ -427,7 +427,7 @@ paths:
       x-mint:
         href: /api/v1/reference/get-calendar-dates
       description: |
-        Returns calendar dates with availability and price data. Per-night prices include eligible percentage promotions.
+        Returns calendar dates with availability and price data. Per-night prices include applicable percentage discounts.
 
         `selectable` indicates whether the user can continue the booking flow from the date. It follows the visit type's date-range and starting-day rules and requires a price for that date, but it does not require recorded capacity for the complete stay. A selectable date can therefore produce an `ON_DEMAND` booking configuration. Use the booking configuration response to distinguish a stay that can be confirmed from one that can only be requested. `price` is `null` when the date is not available or when the query is not specific enough to calculate a final price.
 
@@ -574,20 +574,15 @@ paths:
       x-mint:
         href: /api/v1/reference/get-price
       description: >-
-        Returns the final price for a concrete visit type, room type, arrival date,
-        and departure date. Loyalty program IDs can apply guest-level discounts.
-        The returned `amount` includes any active discount promotions, itemized in
-        `price_breakdown.promotions`. Every occupied night in the half-open
-        `[date_from, date_to)` range must have a price for the requested room type
-        in at least one supported currency. The checkout day (`date_to`) is not
-        charged. If no single currency covers the complete stay, the endpoint
-        returns `422` instead of a partial price. Coverage is required for
-        per-visit price lists too: a package season must span every occupied
-        night of the stay, not only its check-in date.
-        **Draft update.** Send `guest_count` for the party you will book.
-        For example, a CZK 1,000 fixed discount per guest reduces the price
-        by CZK 1,000 for one guest in a double room and CZK 2,000 for two.
-        If you omit the count, the quote assumes two guests in that room.
+        Returns the total for the selected visit type, room and dates. The total includes loyalty discounts and the promotions listed in `price_breakdown.promotions`.
+
+        The booking or request must fall within the booking window, including both dates, in the `Europe/Prague` time zone.
+
+        Percentage discounts apply to eligible nights. Fixed discounts apply once per person or room if the entire stay, including checkout, falls within the promotion dates. The API applies percentage discounts first. The total cannot fall below zero.
+
+        Set `guest_count` to the number of guests staying in the room. For example, a fixed discount of CZK 1,000 per person saves one guest CZK 1,000 and two guests CZK 2,000. If you omit `guest_count`, the quote assumes full occupancy.
+
+        At least one currency must have a price for every night from `date_from` up to but excluding `date_to`, even for packages priced per stay. Otherwise the API returns `422`.
       parameters:
         - $ref: "#/components/parameters/AcceptLanguage"
         - $ref: "#/components/parameters/GuestCount"
@@ -626,7 +621,7 @@ paths:
           in: query
           schema:
             type: integer
-          description: Optional loyalty program ID for the second guest.
+          description: Loyalty program ID for the second guest. If you send this parameter with `guest_count=1`, the API returns `422`.
       responses:
         "200":
           description: Final price by language.
@@ -654,7 +649,7 @@ paths:
       tags: [Pricing]
       summary: Get lowest price
       operationId: getLowestPrice
-      description: Returns the lowest per-night, per-guest price for a partial or complete search query. The price includes eligible percentage promotions.
+      description: Returns the lowest per-night, per-guest price for a partial or complete search query. The price includes applicable percentage discounts.
       parameters:
         - $ref: "#/components/parameters/AcceptLanguage"
         - name: visit_type_id
@@ -789,7 +784,7 @@ paths:
 
         `price.amount` includes the discounts for the selected stay. See the individual amounts in `price.price_breakdown.promotions`. The nightly `lowest_price` reflects percentage discounts.
 
-        **Draft update.** Pass `guest_count` when you know the party size. This endpoint also accepts `guest` as an alias. If you send both, `guest_count` takes precedence.
+        Set `guest_count` to the number of guests staying in the room. This endpoint also accepts `guest` as an alias. If you send both, `guest_count` takes precedence.
       parameters:
         - $ref: "#/components/parameters/AcceptLanguage"
         - $ref: "#/components/parameters/GuestCount"
@@ -917,10 +912,7 @@ components:
         type: integer
         minimum: 1
       description: >-
-        **Draft.** Number of guests in the room, matching the booking's `guests` array.
-        The maximum is the room's bed count. Omit it only for a full-occupancy quote.
-        Each guest gets one eligible fixed per-person discount. The room's base price
-        and fixed per-room discounts stay the same at lower occupancy.
+        Number of guests in the room. Use the same count as in the booking's `guests` array. The default is the number of beds. A count above the room's capacity returns `422`. The guest count affects fixed discounts per person. The base room price and fixed discounts per room stay the same.
     AcceptLanguage:
       name: Accept-Language
       in: header
@@ -1233,8 +1225,10 @@ components:
               currency: EUR
           promotions:
             - name:
-                cs_CZ: Zahajovací sleva
-                de: Eröffnungsrabatt
+                cs_CZ: Sleva
+                de: Rabatt
+                en: Discount
+                ru: Скидка
               percentage: 15
               valid_from: "2026-06-21"
               valid_to: "2026-06-25"
@@ -1262,8 +1256,10 @@ components:
                   currency: EUR
               promotions:
                 - name:
-                    cs_CZ: Zahajovací sleva
-                    de: Eröffnungsrabatt
+                    cs_CZ: Sleva
+                    de: Rabatt
+                    en: Discount
+                    ru: Скидка
                   percentage: 15
                   valid_from: "2026-06-21"
                   valid_to: "2026-06-25"
@@ -1393,10 +1389,13 @@ components:
                     de: VIP Club Premium
                     en: VIP Club Premium
             promotions:
-              - name:
-                  cs_CZ: Letní sleva
-                  de: Sommerrabatt
-                  en: Summer discount
+              - id: 6720c0a1b2c3d4e5f6a7d382
+                type: percentage
+                name:
+                  cs_CZ: Sleva
+                  de: Rabatt
+                  en: Discount
+                  ru: Скидка
                 percentage: 15
                 amount: 2988
                 nights: 4
@@ -1418,10 +1417,13 @@ components:
                     de: VIP Club Premium
                     en: VIP Club Premium
             promotions:
-              - name:
-                  cs_CZ: Letní sleva
-                  de: Sommerrabatt
-                  en: Summer discount
+              - id: 6720c0a1b2c3d4e5f6a7d382
+                type: percentage
+                name:
+                  cs_CZ: Sleva
+                  de: Rabatt
+                  en: Discount
+                  ru: Скидка
                 percentage: 15
                 amount: 119.7
                 nights: 4
@@ -1520,7 +1522,7 @@ components:
             de: App. Aquaforum
           beds: 2
         date_from: "2026-12-02"
-        date_to: "2026-12-16"
+        date_to: "2026-12-05"
         price:
           cs_CZ:
             amount: 10200
@@ -1529,15 +1531,18 @@ components:
               base_price: 12000
               discounts: []
               promotions:
-                - name:
-                    cs_CZ: Letní sleva
-                    de: Sommerrabatt
-                    en: Summer discount
-                  percentage: 15
+                - id: 6720c0a1b2c3d4e5f6a7d381
+                  type: fixed_amount
+                  name:
+                    cs_CZ: Sleva
+                    de: Rabatt
+                    en: Discount
+                    ru: Скидка
+                  percentage: 0
                   amount: 1800
-                  nights: 4
-                  valid_from: "2026-06-21"
-                  valid_to: "2026-06-25"
+                  nights: 3
+                  valid_from: "2026-12-02"
+                  valid_to: "2026-12-05"
           de:
             amount: 408
             currency: EUR
@@ -1545,23 +1550,26 @@ components:
               base_price: 480
               discounts: []
               promotions:
-                - name:
-                    cs_CZ: Letní sleva
-                    de: Sommerrabatt
-                    en: Summer discount
-                  percentage: 15
+                - id: 6720c0a1b2c3d4e5f6a7d381
+                  type: fixed_amount
+                  name:
+                    cs_CZ: Sleva
+                    de: Rabatt
+                    en: Discount
+                    ru: Скидка
+                  percentage: 0
                   amount: 72
-                  nights: 4
-                  valid_from: "2026-06-21"
-                  valid_to: "2026-06-25"
+                  nights: 3
+                  valid_from: "2026-12-02"
+                  valid_to: "2026-12-05"
         lowest_price:
           cs_CZ:
             amount_per_night: 1024.5
-            original_amount_per_night: 1205.29
+            original_amount_per_night: 1024.5
             currency: CZK
           de:
             amount_per_night: 40
-            original_amount_per_night: 47.06
+            original_amount_per_night: 40
             currency: EUR
         availability: ON_DEMAND
 
@@ -1738,7 +1746,7 @@ components:
           type: number
           nullable: true
           description: >-
-            Lowest per-night amount, including eligible percentage promotions.
+            Lowest per-night amount, including applicable percentage discounts.
             Whether it is per guest or for the room depends on the endpoint
             and occupancy filter; see the operation description.
         original_amount_per_night:
@@ -1790,24 +1798,23 @@ components:
     PromotionLine:
       type: object
       description: >-
-        A discount promotion reflected in the price breakdown. The top-level
-        `amount` already has it subtracted. **Draft update.** Display the
-        applied `amount` in the quote currency for a fixed discount.
+        A discount included in the quoted total. For a fixed discount, display
+        the line's `amount` in the quote currency.
       properties:
         id:
           $ref: "#/components/schemas/ObjectId"
         type:
           type: string
           enum: [percentage, fixed_amount]
-          description: Discount type. A legacy line without this field is a percentage.
+          description: If omitted, the discount is a percentage.
         name:
           $ref: "#/components/schemas/LocalizedString"
         percentage:
           type: number
-          description: Discount percentage. A fixed amount uses 0 in API v1.
+          description: Discount percentage, or 0 for a fixed discount.
         amount:
           type: number
-          description: Discount amount for this promotion, for the whole room, in the response currency.
+          description: Total savings for the room in the quote currency.
         nights:
           type: integer
           description: Number of stay nights the promotion applies to.
@@ -1826,12 +1833,10 @@ components:
     Promotion:
       type: object
       description: >-
-        A percentage promotion advertised by GET /visit-types for the
-        caller's channel. Stay dates can be in the future.
-        **Draft update.** Offers appear when their booking window opens.
-        The name is a generic localized label. Use the percentage and dates
-        to describe the discount. For a complete stay including fixed
-        discounts, use `price_breakdown.promotions` on GET /price.
+        A percentage discount for your channel. `GET /visit-types` lists the
+        offer only while its booking window is open. The stay can start later.
+        For all discounts on a specific stay, see `price_breakdown.promotions`
+        in the `GET /price` response.
       properties:
         name:
           $ref: "#/components/schemas/LocalizedString"
@@ -2200,7 +2205,7 @@ components:
         promotions:
           type: array
           description: >-
-            Eligible percentage promotions for this visit type's price list,
+            Applicable percentage discounts for this visit type's price list,
             scoped to the caller's channel (empty when none apply).
           items:
             $ref: "#/components/schemas/Promotion"

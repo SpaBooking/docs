@@ -5,9 +5,16 @@ icon: "clock-rotate-left"
 hidden: true
 ---
 
-## Draft — package discounts
+## Package discounts
 
-Coordinate the switch before using the updated [Promotion](/api/objects/promotion) contract. The release date is pending. The name becomes a plain internal string. The public end date moves one day later to identify the last checkout. `percentage` can be null. The response adds `type`, `fixedAmount`, `bookingFrom` and `bookingTo`. Indicative prices can change with fixed discounts and when a booking window opens or closes.
+- Use [`type`](/api/objects/promotion) to distinguish `percentage` from
+  `fixed_amount`. For fixed discounts, `percentage` is `null`. Read the
+  amount for the selected currency from `fixedAmount.amount`.
+- `name` is an internal string. Do not display it to guests.
+- `to` is the last eligible checkout date. The last discounted night
+  starts the day before `to`.
+- The booking window includes both `bookingFrom` and `bookingTo` in
+  `Europe/Prague`. [Prices](/api/prices#promotions) include eligible discounts.
 
 ## 2026-12-17
 

@@ -135,11 +135,14 @@ paths:
         Get [current and upcoming promotions](/api/objects/promotion#promotion-list-entries)
         for your [channel](/api/authentication#channels-and-scope) on
         [available visit types](/api/visit-types#publication-and-availability).
-        The list includes future booking windows. It uses the Europe/Prague date to decide whether a promotion has ended.
+        Offers can appear before their booking window opens. A promotion ends
+        after `bookingTo`, or after `to` if there is no booking window.
+        Dates use the `Europe/Prague` time zone.
 
         Filter by hotel, visit type, or both. Each result still lists all hotels
-        and room types it covers. Earlier start dates come first, with larger
-        percentage discounts first when dates match. All results come in one response.
+        and room types it covers. Results are sorted by `from`, earliest first.
+        For the same start date, percentage discounts appear in descending
+        order, followed by fixed discounts. The response includes all matches.
 
         Find promotions for a hotel and visit type, using a public key for the hotel’s channel.
 
@@ -16437,7 +16440,7 @@ components:
           description: Promotion id. Each promotion appears once, even when it is assigned to several channels.
         name:
           type: string
-          description: Internal identifier for staff. Build guest labels from the discount terms and dates.
+          description: Internal name for staff. Do not display it to guests.
         type:
           type: string
           enum: [percentage, fixed_amount]
@@ -16476,7 +16479,7 @@ components:
                       properties:
                         currency: {enum: [EUR]}
                         amountMinor: {type: integer, minimum: 1}
-          description: One discount per person or room per eligible stay. Missing currencies have no offer. Null for a percentage promotion.
+          description: Fixed amount per person or room for the entire stay. The discount applies only to the listed currencies. Null for a percentage discount.
         from:
           type: string
           format: date
@@ -16485,17 +16488,17 @@ components:
           type: string
           format: date
           nullable: true
-          description: Last permitted checkout date. The night starting on this date is outside the promotion. Null for no end.
+          description: Last eligible checkout date. The discount excludes the night starting on this date. Null if there is no end date.
         bookingFrom:
           type: string
           format: date
           nullable: true
-          description: First eligible day to create a booking or request in Europe/Prague, inclusive. Null alongside bookingTo for an unrestricted booking date.
+          description: First date a guest can make a booking or request, inclusive (Europe/Prague). Null if there is no booking window.
         bookingTo:
           type: string
           format: date
           nullable: true
-          description: Last eligible day to create a booking or request in Europe/Prague, inclusive. Null alongside bookingFrom for an unrestricted booking date.
+          description: Last date a guest can make a booking or request, inclusive (Europe/Prague). Null if there is no booking window.
         appliesTo:
           type: array
           nullable: true
