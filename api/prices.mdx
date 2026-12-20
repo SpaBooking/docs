@@ -93,31 +93,39 @@ which groups and currencies are omitted when no offer exists.
 
 ## Promotions
 
-Whether a promotion applies follows
-[the channel of your public key](/api/authentication#channels-and-scope) and
-the promotion's hotel, room, and night restrictions.
-[Promotion](/api/objects/promotion) defines the fields and shows an example
-limited to two room types.
+Prices already include eligible discounts. Display `amount` directly.
+When present, `original` is the price of the same offer before discounts.
 
-Overlapping percentage discounts apply one after another to the nights they
-both cover. For a base price of 1,000, a 10% discount followed by 15% gives
-`1,000 × 0.90 × 0.85 = 765`: a combined reduction of 23.5%, not 25%.
+A [promotion](/api/objects/promotion) must cover the selected hotel and
+room type and apply to [your channel](/api/authentication#channels-and-scope).
+If the promotion has a booking window, the date you create the booking or
+request must fall between `bookingFrom` and `bookingTo`, inclusive, in
+`Europe/Prague`.
 
-For example, a hotel promotion shared with the hotel's own website and
-SpaBooking combines with a separate SpaBooking-only promotion. The website
-uses the shared 10% discount and reports 900; SpaBooking uses both discounts
-and reports 765. A promotion assigned only to another channel does not apply.
-A promotion discounts each night at most once, even when more than one of its
-assignments applies.
+SpaPortal applies discounts in this order.
 
-A promotion changes only the nights from its `from` night to its `to` night.
-The original amount belongs to the same selected offer before those
-promotions; it is not a separately selected cheapest undiscounted stay.
+1. **Percentage discounts** apply to nights starting on or after `from`
+   and before `to`. If only part of the stay qualifies, the other nights
+   keep their regular rates. Overlapping percentages apply in sequence.
+   For example, 10% off CZK 1,000 followed by 15% off CZK 900 gives CZK 765.
+2. **Fixed discounts** apply once per person or room per stay. The guest
+   must check in on or after `from` and check out by `to`. Each discount
+   applies only in the currencies listed in `fixedAmount.amount`.
 
-For example, a three-night package has two nights at CZK 1,000 and one at
-CZK 2,000. A 50% promotion covering only the third night gives a total of
-CZK 3,000 and an original total of CZK 4,000. The first two nights are not
-discounted.
+For both types, `to: null` means there is no end date. Each promotion
+applies only once, even if several channel assignments match. The total
+cannot fall below zero.
+
+For example, a three-night stay costs CZK 1,000 for each of the first two
+nights and CZK 2,000 for the third. A 50% discount on the third night
+reduces the total from CZK 4,000 to CZK 3,000. A further CZK 500 discount
+per room brings the total to CZK 2,500.
+
+Indicative prices assume standard occupancy. A discount of CZK 1,000 per
+person reduces a double room's `perStay` price by CZK 2,000. A guest
+staying alone in that room saves CZK 1,000. A discount per room stays
+the same in both cases. Show the assumed occupancy alongside the price
+and check the total again if the guest count changes.
 
 ## Package and package-at-hotel prices
 

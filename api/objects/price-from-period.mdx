@@ -22,6 +22,13 @@ the lowest price, and a one-night period can show a price for seven nights. When
 against the [stay rules](/api/visit-types#testing-a-stay-against-its-rules)
 and check that a room is free.
 
+If a fixed discount has a booking window, it must be open on the day of
+the request. At least one permitted stay of the minimum length
+must include a night in the period and fall entirely within the promotion
+dates. Every night of that stay must have a price in the selected currency
+for the same room type. Multiple fixed discounts apply only if the same
+stay qualifies for all of them.
+
 ## Which periods are returned
 
 SpaPortal keeps a period only if a permitted stay arriving today or later
@@ -53,10 +60,13 @@ stay, even if a permitted stay crossing that period has different nightly rates.
 | `activePromotionIds` | Promotions that apply in the period to at least one room with a price, in the order of the package's `promotions`. |
 | `priceFrom` | Prices in one or both currencies. Periods without a price are omitted. |
 
-A night is identified by the date it starts on: `to: "2027-01-11"` includes
-the night of 11 January, with checkout on 12 January. Periods are sorted by
-date and do not overlap. Nights outside the package's validity or its price
-list have no period, so the list can have gaps. Periods have no id.
+A period's `to` is the last night. For example, a period ending on
+11 January includes the night of 11 January, with checkout on 12 January.
+For a [promotion](/api/objects/promotion), `to` is the last checkout date.
+
+Periods appear in date order and never overlap. Nights outside the
+package's validity or its price list have no period, so the list can have
+gaps. Periods have no ID.
 
 ## Where periods start and end
 

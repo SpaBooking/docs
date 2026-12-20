@@ -194,6 +194,11 @@
       {
         "schema": "v2#/definitions/Promotion"
       }
+    ],
+    [
+      {
+        "schema": "v2#/definitions/Promotion"
+      }
     ]
   ]
 }
