@@ -1543,7 +1543,7 @@ paths:
                                 label:
                                   cs-CZ: Inhalace
                                   de: Inhalation
-                              naturalSource: null
+                              naturalSource: mineral_water
                               description:
                                 cs-CZ: Vdechuje se jemně rozprášená minerální voda – zvlhčuje dýchací cesty a usnadňuje odkašlávání. Používá se při potížích dýchacích cest.
                                 de: Fein vernebeltes Mineralwasser wird eingeatmet – befeuchtet die Atemwege und erleichtert das Abhusten. Angewendet bei Atemwegsbeschwerden.
@@ -2021,7 +2021,7 @@ paths:
                                 label:
                                   cs-CZ: Inhalace
                                   de: Inhalation
-                              naturalSource: null
+                              naturalSource: mineral_water
                               description:
                                 cs-CZ: Vdechuje se jemně rozprášená minerální voda – zvlhčuje dýchací cesty a usnadňuje odkašlávání. Používá se při potížích dýchacích cest.
                                 de: Fein vernebeltes Mineralwasser wird eingeatmet – befeuchtet die Atemwege und erleichtert das Abhusten. Angewendet bei Atemwegsbeschwerden.
@@ -3275,7 +3275,7 @@ paths:
                             label:
                               cs-CZ: Inhalace
                               de: Inhalation
-                          naturalSource: null
+                          naturalSource: mineral_water
                           description:
                             cs-CZ: Vdechuje se jemně rozprášená minerální voda – zvlhčuje dýchací cesty a usnadňuje odkašlávání. Používá se při potížích dýchacích cest.
                             de: Fein vernebeltes Mineralwasser wird eingeatmet – befeuchtet die Atemwege und erleichtert das Abhusten. Angewendet bei Atemwegsbeschwerden.
